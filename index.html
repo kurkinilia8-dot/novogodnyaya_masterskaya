@@ -159,7 +159,7 @@ textarea:focus,.text-input:focus{border-color:#6e9a87;box-shadow:0 0 0 3px rgba(
 .ornament-picker button{border:1px solid #e2e7df;background:white;border-radius:12px;height:48px;font-size:24px}
 .ornament-picker button.selected{border:2px solid #d96d5b;background:#fff5f0}
 .tree-tools p{font-size:11px;line-height:1.5;color:#829087;min-height:34px}
-.fortune-card,.quiz-card,.thanks-card{background:#f7f8f3;border:1px solid #e8ebe3;border-radius:22px;padding:30px;text-align:center}
+.fortune-card,.quiz-card{background:#f7f8f3;border:1px solid #e8ebe3;border-radius:22px;padding:30px;text-align:center}
 .fortune-gift{font-size:82px;animation:giftFloat 2.4s ease-in-out infinite}
 @keyframes giftFloat{50%{transform:translateY(-8px) rotate(3deg)}}
 .fortune-result{font-family:"Playfair Display",serif;font-size:22px;line-height:1.5;color:#315548;min-height:100px;display:grid;place-items:center;margin:14px auto;max-width:520px}
@@ -169,9 +169,6 @@ textarea:focus,.text-input:focus{border-color:#6e9a87;box-shadow:0 0 0 3px rgba(
 .quiz-option{border:1px solid #dfe5dc;background:#fff;border-radius:12px;padding:12px;color:#4d6257;text-align:left;font-size:13px}
 .quiz-option:hover{border-color:#82a58e}.quiz-option.correct{background:#e5f2e7;border-color:#75a981}.quiz-option.wrong{background:#fae9e5;border-color:#d98a7d}
 .quiz-result{font-weight:700;color:#50745d;min-height:24px;margin:12px}
-.thanks-art{font-size:65px}.thanks-card h2{font-family:"Playfair Display",serif;color:#315548}
-.thanks-card p{color:#78867e;line-height:1.6;font-size:13px;max-width:460px;margin:12px auto 20px}
-.form-link{display:inline-flex;text-decoration:none;max-width:100%}
 
 .cozy-card{background:linear-gradient(160deg,#f7f1fb,#f4f5ef);border:1px solid #e9e5ed;border-radius:24px;padding:25px;text-align:center;overflow:hidden}
 .cozy-scene{height:210px;position:relative;border-radius:19px;background:linear-gradient(180deg,#263455,#56627b 68%,#c7b6a7);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -189,7 +186,7 @@ textarea:focus,.text-input:focus{border-color:#6e9a87;box-shadow:0 0 0 3px rgba(
 .cozy-footer{font-size:10px;color:#a09aa5;margin-top:20px}
 @media(max-width:780px){.cozy-card{padding:16px}.cozy-scene{height:190px}.cozy-window{left:12px}.cozy-lamp{right:15px}.cozy-mug{left:18px}}
 
-@media(max-width:780px){.main-nav{padding:8px 14px 16px}.feature-wrap{margin:0 14px 30px;padding:18px 14px}.tree-studio{grid-template-columns:1fr}.tree-scene{height:330px}.tree-shape{font-size:220px}.tree-tools{padding:15px}.game-stats{font-size:10px}.fortune-card,.quiz-card,.thanks-card{padding:22px 16px}}
+@media(max-width:780px){.main-nav{padding:8px 14px 16px}.feature-wrap{margin:0 14px 30px;padding:18px 14px}.tree-studio{grid-template-columns:1fr}.tree-scene{height:330px}.tree-shape{font-size:220px}.tree-tools{padding:15px}.game-stats{font-size:10px}.fortune-card,.quiz-card{padding:22px 16px}}
 </style>
 
 
@@ -201,6 +198,14 @@ textarea:focus,.text-input:focus{border-color:#6e9a87;box-shadow:0 0 0 3px rgba(
 @media(max-width:520px){.music-launch{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
 </style>
 
+
+<style id="wishTreeStyles">
+.wish-tree-wrap{max-width:1060px}.wish-tree-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 auto 18px;max-width:850px}.wish-tree-status{min-height:20px;color:#718078;font-size:12px}.wish-tree-status.error{color:#b45147}.wish-tree-scene{position:relative;max-width:760px;aspect-ratio:1.1/1;margin:auto;overflow:hidden;border-radius:22px;background:#edf1e8;box-shadow:inset 0 0 0 1px #ffffff80}.wish-tree-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.wish-tree-art-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#718078;font-size:13px;background:#edf1e8}.wish-tree-card{position:absolute;z-index:5;transform:translate(-50%,-50%);width:clamp(32px,8.5%,76px);min-height:30px;border:2px solid #fff9e6;border-radius:9px;padding:4px 3px;background:var(--card-color,#d96d5b);box-shadow:0 5px 10px #163c2a55;color:#fffefa;font:700 clamp(6.5px,1.35vw,11px)/1.15 "DM Sans",sans-serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;transition:transform .16s}.wish-tree-card:before{content:"";position:absolute;top:-10px;left:50%;height:10px;border-left:2px solid #d9ad57}.wish-tree-card:hover,.wish-tree-card:focus-visible{transform:translate(-50%,-50%) scale(1.08);outline:3px solid #d9ad57;outline-offset:2px}.wish-tree-empty{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:min(82%,390px);padding:18px;border-radius:15px;background:#fffefaec;text-align:center;color:#607168;font-size:13px;line-height:1.5}.wish-tree-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:17px;color:#607168;font-size:12px}.wish-tree-pagination .btn{padding:9px 13px;font-size:12px}.wish-tree-modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:#112c25aa}.wish-tree-modal.open{display:flex}.wish-tree-dialog{width:min(530px,100%);max-height:calc(100dvh - 36px);overflow:auto;border-radius:22px;padding:26px;background:#fffefa;box-shadow:0 25px 70px #0004}.wish-tree-dialog.card-dialog{background:linear-gradient(145deg,#fff9e8,#f3e5bf);border:8px solid #d9ad57}.wish-tree-dialog h2{font-family:"Playfair Display",serif;color:#25483e;margin:0 0 8px}.wish-tree-close{float:right;border:0;background:#eaf0e8;color:#315548;border-radius:50%;width:33px;height:33px;font-size:20px}.wish-tree-field{display:block;margin:15px 0}.wish-tree-field span{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#52635b;margin-bottom:7px}.wish-tree-field textarea,.wish-tree-field input{width:100%}.wish-tree-preview{margin:17px 0;padding:14px;border-radius:13px;background:#f4f6ef;color:#41564d;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.wish-tree-preview small{display:block;margin-top:10px;color:#8a7762}.wish-tree-dialog .actions{grid-template-columns:1fr 1fr}.wish-tree-full-message{font-family:"Playfair Display",serif;font-size:clamp(20px,4vw,28px);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:#315548;margin:25px 0 16px}.wish-tree-author{font-family:"Caveat",cursive;font-size:27px;color:#9d6543;text-align:right}.wish-tree-success{color:#2d7852;font-size:12px;min-height:18px;margin-top:9px}@media(max-width:600px){.wish-tree-toolbar{align-items:stretch;flex-direction:column}.wish-tree-toolbar .btn{width:100%}.wish-tree-scene{border-radius:16px}.wish-tree-dialog{padding:19px}.wish-tree-dialog .actions{grid-template-columns:1fr}.wish-tree-card{padding:3px 2px;min-height:28px}}
+</style>
+
+<style id="wishTreeFlipStyles">
+.wish-tree-toolbar{flex-wrap:wrap;justify-content:center}.wish-tree-side-nav{display:flex;align-items:center;gap:8px}.wish-tree-side-label{min-width:150px;text-align:center;font-weight:700;color:#315548;font-size:13px}.wish-tree-count{width:100%;text-align:center;color:#718078;font-size:12px;margin-top:-7px}.wish-tree-stage{position:relative;max-width:760px;aspect-ratio:1.1/1;margin:auto;perspective:1400px}.wish-tree-flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.25,1)}.wish-tree-flipper.is-back{transform:rotateY(180deg)}.wish-tree-face{position:absolute;inset:0;overflow:hidden;border-radius:22px;background:#edf1e8;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:inset 0 0 0 1px #ffffff80}.wish-tree-face.back{transform:rotateY(180deg)}.wish-tree-cards{position:absolute;inset:0;z-index:3}.wish-tree-empty{pointer-events:none}.wish-tree-side-button{min-width:42px;padding:10px 12px!important}.wish-tree-add-disabled{display:none!important}.wish-tree-limit-message{width:100%;padding:11px 14px;border-radius:12px;background:#fff4dd;color:#8a6334;text-align:center;font-size:12px;line-height:1.45}.wish-tree-art{z-index:1}.wish-tree-card{z-index:4}.wish-tree-card:focus-visible{outline-offset:3px}.wish-tree-card{appearance:none;-webkit-appearance:none;width:clamp(64px,13%,110px);min-height:42px;padding:8px 9px 7px;border:1px solid #ead9b9;border-radius:5px 5px 10px 10px;background:var(--card-color,#f5ead5);box-shadow:0 4px 8px #4c382633,0 1px 0 #fff8 inset;color:#4b3b32;font:600 clamp(9px,1.15vw,12px)/1.2 "DM Sans",sans-serif;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.wish-tree-card:before{content:"";position:absolute;top:-13px;left:50%;height:13px;border-left:1px solid #b98b43}.wish-tree-card:after{content:"✦";position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:9px;line-height:1;color:#b98b43}.wish-tree-card:hover,.wish-tree-card:focus-visible{transform:translate(-50%,-50%) rotate(-1deg) scale(1.06);outline:2px solid #b98b43;outline-offset:2px}.wish-tree-card:nth-child(3n){transform:translate(-50%,-50%) rotate(1deg)}.wish-tree-card:nth-child(3n):hover,.wish-tree-card:nth-child(3n):focus-visible{transform:translate(-50%,-50%) rotate(1deg) scale(1.06)}@media(max-width:600px){.wish-tree-stage{width:100%;aspect-ratio:1.1/1}.wish-tree-face{border-radius:16px}.wish-tree-side-label{min-width:120px;font-size:12px}.wish-tree-side-button{padding:8px 9px!important}.wish-tree-count{margin-top:0}.wish-tree-card{width:clamp(46px,15%,76px);min-height:30px;padding:5px 5px;font-size:clamp(7px,1.8vw,9px);-webkit-line-clamp:3}.wish-tree-card:before{top:-10px;height:10px}.wish-tree-card:after{font-size:8px}}
+</style>
 
 <style id="polarFullscreenStyles">
 body.polar-game-fullscreen{overflow:hidden!important}
@@ -218,6 +223,14 @@ body.polar-game-fullscreen #polarExpressFrame{
 }
 </style>
 
+<style id="wishTreeImageFitFix">
+/* The watercolor asset is 1086×1448; the scene follows that ratio so contain() has no side bands. */
+.wish-tree-stage{width:min(100%,650px);max-width:650px;aspect-ratio:1086/1448;background:transparent}
+.wish-tree-face{background:transparent;box-shadow:none}
+.wish-tree-art{background:transparent;object-fit:contain}
+.wish-tree-art-fallback{background:transparent}
+@media(max-width:600px){.wish-tree-stage{width:100%;max-width:none;aspect-ratio:1086/1448}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -230,16 +243,16 @@ body.polar-game-fullscreen #polarExpressFrame{
 
 
 <nav class="main-nav" aria-label="Разделы мастерской">
-  <button type="button" class="nav-tab active" data-view="cards" onclick="showWorkshopView('cards')">🎨 Открытки</button>
+  <button type="button" class="nav-tab active" data-view="wish-tree" onclick="showWorkshopView('wish-tree')">🎄 Ёлка пожеланий</button>
+  <button type="button" class="nav-tab" data-view="cards" onclick="showWorkshopView('cards')">🎨 Открытки</button>
   <button type="button" class="nav-tab" data-view="games" onclick="showWorkshopView('games')">🎮 Поиграть с сурком</button>
   <button type="button" class="nav-tab" data-view="tree" onclick="showWorkshopView('tree')">☕ Уютная минутка</button>
   <button type="button" class="nav-tab" data-view="fortune" onclick="showWorkshopView('fortune')">🔮 Предсказания</button>
   <button type="button" class="nav-tab" data-view="quiz" onclick="showWorkshopView('quiz')">🧩 Квиз</button>
-  <button type="button" class="nav-tab" data-view="thanks" onclick="showWorkshopView('thanks')">💌 Новогоднее спасибо</button>
   <button type="button" class="nav-tab" data-view="polar" onclick="showWorkshopView('polar')">🚂 Тайна Полярного экспресса</button>
 </nav>
 
-<section class="view-section active" id="view-cards">
+<section class="view-section" id="view-cards">
 <div class="app">
   <aside class="panel controls">
     <section class="section">
@@ -268,7 +281,7 @@ body.polar-game-fullscreen #polarExpressFrame{
   </aside>
 
   <main class="preview">
-    <div class="preview-head"><div class="preview-title">Так будет выглядеть открытка</div><div class="preview-size">Формат PNG · 1800 × 1350 px</div></div>
+    <div class="preview-head"><div class="preview-title">Ты можешь создать свою открытку и поделиться ей лично.</div><div class="preview-size">Формат PNG · 1800 × 1350 px</div></div>
     <div class="postcard-outer">
       <div class="postcard t-classic" id="postcard">
         <div class="card-media" id="cardMedia"></div>
@@ -318,12 +331,15 @@ body.polar-game-fullscreen #polarExpressFrame{
   </div>
 </section>
 
-<section class="view-section" id="view-thanks">
-  <div class="feature-wrap narrow"><div class="feature-heading"><span class="eyebrow">ТЁПЛЫЕ СЛОВА ДЛЯ КОЛЛЕГ</span><h1>Новогоднее «Спасибо!»</h1><p>Уже ставшая нашей традицией предновогодняя рубрика "СПАСИБО!" снова здесь! Это место, где можно отметить коллегу за помощь, поддержку, совместные подвиги или просто за то, что рядом!</p></div>
-    <div class="thanks-card"><div class="thanks-art">💌</div><h2>Скажи спасибо коллеге</h2><p>Лаборатория Санты подготовит персональные открытки и отправит в лично каждому адресату!</p><a class="btn btn-save form-link" href="https://forms.gle/cJwF1WfVUQB5G47Q7" target="_blank" rel="noopener noreferrer">Перейти к форме благодарности ↗</a><p class="hint">Форма откроется в новой вкладке. Спасибо за внимание друг к другу ❤️</p></div>
+<section class="view-section active" id="view-wish-tree">
+  <div class="feature-wrap wish-tree-wrap">
+    <div class="feature-heading"><span class="eyebrow">ТЁПЛЫЕ СЛОВА ОТ КОЛЛЕГ</span><h1>Ёлка пожеланий</h1><p>Оставьте небольшую новогоднюю открытку — она появится на общей ёлке.</p></div>
+    <div class="wish-tree-toolbar"><span class="wish-tree-status" id="wishTreeStatus" aria-live="polite">Откройте вкладку, чтобы загрузить пожелания.</span><div class="wish-tree-side-nav"><button class="btn btn-secondary wish-tree-side-button" type="button" id="wishTreePrevSide" aria-label="Показать лицевую сторону">←</button><span class="wish-tree-side-label" id="wishTreeSideLabel">Лицевая сторона</span><button class="btn btn-secondary wish-tree-side-button" type="button" id="wishTreeNextSide" aria-label="Показать обратную сторону">→</button></div><button class="btn btn-save" type="button" id="wishTreeAdd">＋ Добавить открытку</button><span class="wish-tree-count" id="wishTreeCount">0 из 70 открыток</span></div>
+    <div class="wish-tree-stage" id="wishTreeScene" aria-live="polite"><div class="wish-tree-flipper" id="wishTreeFlip"><div class="wish-tree-face front"><img class="wish-tree-art" src="assets/wish-tree-watercolor.png" alt="Акварельная новогодняя ёлка — лицевая сторона" onerror="this.hidden=true;document.getElementById('wishTreeAssetFallbackFront').hidden=false"><div class="wish-tree-art-fallback" id="wishTreeAssetFallbackFront" hidden>Иллюстрация `assets/wish-tree-watercolor.png` пока не найдена.</div><div class="wish-tree-cards" id="wishTreeFrontCards"></div></div><div class="wish-tree-face back"><img class="wish-tree-art" src="assets/wish-tree-watercolor.png" alt="Акварельная новогодняя ёлка — обратная сторона" onerror="this.hidden=true;document.getElementById('wishTreeAssetFallbackBack').hidden=false"><div class="wish-tree-art-fallback" id="wishTreeAssetFallbackBack" hidden>Иллюстрация `assets/wish-tree-watercolor.png` пока не найдена.</div><div class="wish-tree-cards" id="wishTreeBackCards"></div></div></div></div>
   </div>
 </section>
-
+<div class="wish-tree-modal" id="wishTreeFormModal" aria-hidden="true"><div class="wish-tree-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTreeFormTitle"><button class="wish-tree-close" type="button" data-wish-close aria-label="Закрыть">×</button><h2 id="wishTreeFormTitle">Новое пожелание</h2><form id="wishTreeForm"><label class="wish-tree-field"><span>Пожелание <em id="wishTreeMessageCount">0 / 250</em></span><textarea id="wishTreeMessage" maxlength="250" required placeholder="Пусть новый год принесёт…"></textarea></label><label class="wish-tree-field"><span>Подпись <em id="wishTreeAuthorCount">0 / 40</em></span><input id="wishTreeAuthor" maxlength="40" placeholder="Необязательно — будет «Тайный Санта»"></label><div class="wish-tree-preview"><strong>Предпросмотр</strong><div id="wishTreePreviewMessage">Ваше пожелание появится здесь.</div><small id="wishTreePreviewAuthor">Тайный Санта</small></div><div class="actions"><button class="btn btn-secondary" type="button" data-wish-close>Отмена</button><button class="btn btn-save" type="submit" id="wishTreeSubmit">Опубликовать</button></div><div class="wish-tree-success" id="wishTreeFormNotice" aria-live="polite"></div></form></div></div>
+<div class="wish-tree-modal" id="wishTreeCardModal" aria-hidden="true"><article class="wish-tree-dialog card-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTreeCardTitle"><button class="wish-tree-close" type="button" data-wish-card-close aria-label="Закрыть">×</button><h2 id="wishTreeCardTitle">Новогоднее пожелание</h2><div class="wish-tree-full-message" id="wishTreeFullMessage"></div><div class="wish-tree-author" id="wishTreeFullAuthor"></div></article></div>
 
 <section class="view-section" id="view-polar">
   <iframe id="polarExpressFrame" title="Тайна Полярного экспресса" style="display:block;width:100%;height:calc(100vh - 150px);min-height:780px;border:0;border-radius:16px;background:#0b1d2b"></iframe>
@@ -645,6 +661,48 @@ init();
 </script>
 
 <script>
+/* Ёлка пожеланий. URL и публичный anon/publishable key подключаются отдельно. */
+(function(){
+ const CONFIG=window.WISH_TREE_SUPABASE||{url:'https://gtssulmdjsiqqlvrqzgn.supabase.co',anonKey:'sb_publishable_347L_SsuYtqYbcrMoXihUA_L1pSMdJB'},MAX_CARDS=70,SIDE_SIZE=35;
+ const grid=(xs,ys)=>ys.flatMap(y=>xs.map(x=>[x,y]));
+ const SLOTS={front:{desktop:grid([18,34,50,66,82],[28,38,48,58,68,78,88]),mobile:grid([12,31,50,69,88],[27,38,49,60,71,82,91])},back:{desktop:grid([20,36,52,68,84],[30,40,50,60,70,80,90]),mobile:grid([12,31,50,69,88],[30,41,52,63,74,85,95])}};
+ const COLORS=['#f3e6cf','#e7c9b9','#d9b36c','#a9bca1','#8f3f45','#c8a978'];
+ const state={cards:[],side:0,loaded:false,lastSent:0};
+ const $=id=>document.getElementById(id), status=$('wishTreeStatus'), scene=$('wishTreeScene'), flip=$('wishTreeFlip');
+ const configured=()=>Boolean(CONFIG.url&&CONFIG.anonKey);
+ function setStatus(message,error){status.textContent=message;status.classList.toggle('error',Boolean(error));}
+ function shortText(value){const text=value.replace(/\s+/g,' ').trim();if(text.length<=35)return text;const part=text.slice(0,35);const cut=part.lastIndexOf(' ');return (cut>18?part.slice(0,cut):part).trim()+'…';}
+ function render(){
+  $('wishTreeFrontCards').replaceChildren();$('wishTreeBackCards').replaceChildren();
+  const mobile=window.matchMedia&&window.matchMedia('(max-width: 600px)').matches;
+  ['front','back'].forEach((key,side)=>{const cards=state.cards.slice(side*SIDE_SIZE,(side+1)*SIDE_SIZE),slots=SLOTS[key][mobile?'mobile':'desktop'],root=$(side?'wishTreeBackCards':'wishTreeFrontCards');if(!cards.length){const empty=document.createElement('div');empty.className='wish-tree-empty';empty.textContent=state.loaded?'На этой стороне пока нет открыток.':'Загружаем пожелания…';root.appendChild(empty);}cards.forEach((card,index)=>{const button=document.createElement('button'),slot=slots[index];button.type='button';button.className='wish-tree-card';button.style.left=slot[0]+'%';button.style.top=slot[1]+'%';button.style.setProperty('--card-color',COLORS[(side*SIDE_SIZE+index)%COLORS.length]);button.textContent=shortText(card.message);button.setAttribute('aria-label','Открыть пожелание: '+shortText(card.message));button.addEventListener('click',()=>openCard(card));root.appendChild(button);});});
+  flip.classList.toggle('is-back',state.side===1);$('wishTreeSideLabel').textContent=state.side?'Обратная сторона':'Лицевая сторона';$('wishTreeCount').textContent=state.cards.length+' из '+MAX_CARDS+' открыток';$('wishTreePrevSide').disabled=state.side===0;$('wishTreeNextSide').disabled=state.side===1;
+  const full=state.cards.length>=MAX_CARDS;$('wishTreeAdd').disabled=full;$('wishTreeAdd').classList.toggle('wish-tree-add-disabled',full);let limit=$('wishTreeLimitMessage');if(full&&!limit){limit=document.createElement('div');limit.id='wishTreeLimitMessage';limit.className='wish-tree-limit-message';limit.textContent='Количество открыток на ёлке уже достигло предела. Предлагаю тебе добавить свои пожелания в размещённых открытках';$('wishTreeStatus').parentElement.appendChild(limit);}if(!full&&limit)limit.remove();
+ }
+ async function request(path,options){options=options||{};options.headers=Object.assign({apikey:CONFIG.anonKey,Authorization:'Bearer '+CONFIG.anonKey},options.headers||{});let response;try{response=await fetch(CONFIG.url.replace(/\/$/,'')+'/rest/v1/'+path,options);}catch(error){console.error('[wish-tree] Network request failed',{path,method:options.method||'GET',message:error&&error.message,protocol:location.protocol,origin:location.origin});throw error;}const raw=response.status===204?'':await response.text();let payload=null;try{payload=raw?JSON.parse(raw):null;}catch(_error){payload=raw;}if(!response.ok){const error=new Error((payload&&payload.message)||('Supabase request failed with HTTP '+response.status));error.status=response.status;error.body=payload;console.error('[wish-tree] Supabase request failed',{path,method:options.method||'GET',status:response.status,body:payload});throw error;}return payload;}
+ async function load(){
+  if(!configured()){state.loaded=true;setStatus('Нужно указать URL и публичный ключ Supabase в настройках страницы.',true);render();return;}
+  setStatus('Загружаем пожелания…');try{const pageSize=1000,all=[];for(let from=0;;from+=pageSize){const batch=await request('greeting_cards?select=id,message,author_name,created_at&order=created_at.asc,id.asc',{headers:{Range:from+'-'+(from+pageSize-1),Prefer:'count=exact'}});all.push(...batch);if(batch.length<pageSize)break;}state.cards=all.slice(0,MAX_CARDS);state.loaded=true;setStatus(all.length?'Пожелания на ёлке обновлены.':'Ёлка ждёт первое пожелание.');render();}catch(error){console.error('[wish-tree] Load failed',{message:error&&error.message,status:error&&error.status,body:error&&error.body});state.loaded=true;setStatus('Не удалось загрузить пожелания. Откройте консоль браузера для подробностей.',true);render();}
+ }
+ function modal(id,open){const el=$(id);el.classList.toggle('open',open);el.setAttribute('aria-hidden',String(!open));}
+ function updatePreview(){const message=$('wishTreeMessage').value,author=$('wishTreeAuthor').value.trim()||'Тайный Санта';$('wishTreeMessageCount').textContent=message.length+' / 250';$('wishTreeAuthorCount').textContent=$('wishTreeAuthor').value.length+' / 40';$('wishTreePreviewMessage').textContent=message.trim()||'Ваше пожелание появится здесь.';$('wishTreePreviewAuthor').textContent=author;}
+ function openForm(){if(!configured()){setStatus('Сначала подключите Supabase: URL и публичный ключ указаны в конце файла.',true);return;}$('wishTreeForm').reset();$('wishTreeFormNotice').textContent='';updatePreview();modal('wishTreeFormModal',true);$('wishTreeMessage').focus();}
+ function openCard(card){$('wishTreeFullMessage').textContent=card.message;$('wishTreeFullAuthor').textContent='— '+(card.author_name||'Тайный Санта');modal('wishTreeCardModal',true);}
+ $('wishTreeAdd').addEventListener('click',openForm);$('wishTreePrevSide').addEventListener('click',()=>{state.side=0;render();});$('wishTreeNextSide').addEventListener('click',()=>{state.side=1;render();});
+ document.querySelectorAll('[data-wish-close]').forEach(button=>button.addEventListener('click',()=>modal('wishTreeFormModal',false)));document.querySelectorAll('[data-wish-card-close]').forEach(button=>button.addEventListener('click',()=>modal('wishTreeCardModal',false)));
+ ['wishTreeFormModal','wishTreeCardModal'].forEach(id=>$(id).addEventListener('click',event=>{if(event.target===$(id))modal(id,false);}));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){modal('wishTreeFormModal',false);modal('wishTreeCardModal',false);}});
+ $('wishTreeMessage').addEventListener('input',updatePreview);$('wishTreeAuthor').addEventListener('input',updatePreview);
+ $('wishTreeForm').addEventListener('submit',async event=>{event.preventDefault();const message=$('wishTreeMessage').value.trim(),author=$('wishTreeAuthor').value.trim()||'Тайный Санта',button=$('wishTreeSubmit');if(state.cards.length>=MAX_CARDS){$('wishTreeFormNotice').textContent='Количество открыток на ёлке уже достигло предела. Предлагаю тебе добавить свои пожелания в размещённых открытках';render();return;}if(!message){$('wishTreeFormNotice').textContent='Напишите пожелание, прежде чем публиковать.';return;}if(Date.now()-state.lastSent<15000){$('wishTreeFormNotice').textContent='Подождите немного перед следующей публикацией.';return;}button.disabled=true;button.textContent='Публикуем…';$('wishTreeFormNotice').textContent='';try{await request('greeting_cards',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({message:message,author_name:author})});state.lastSent=Date.now();modal('wishTreeFormModal',false);await load();state.side=state.cards.length>35?1:0;render();setStatus('Открытка опубликована — она уже на ёлке!');}catch(error){console.error('[wish-tree] Publish failed',{message:error&&error.message,status:error&&error.status,body:error&&error.body,protocol:location.protocol,origin:location.origin});$('wishTreeFormNotice').textContent=location.protocol==='file:'?'Не удалось опубликовать из режима file://. Запустите локальный HTTP-сервер и откройте страницу через http://localhost.':'Не удалось опубликовать открытку. Откройте консоль браузера для подробностей.';}finally{button.disabled=false;button.textContent='Опубликовать';}});
+ window.wishTreeLoad=load;
+ window.addEventListener('resize',render);
+ setInterval(()=>{if($('view-wish-tree').classList.contains('active'))load();},30000);
+ render();
+ if($('view-wish-tree').classList.contains('active'))load();
+})();
+</script>
+
+<script>
 /* Надёжное переключение разделов: обычный click на каждой кнопке. */
 window.showWorkshopView = function(viewName) {
   var sections = document.querySelectorAll('.view-section');
@@ -663,6 +721,9 @@ window.showWorkshopView = function(viewName) {
   });
   if (viewName === 'games' && typeof window.drawGameScene === 'function') {
     window.drawGameScene();
+  }
+  if (viewName === 'wish-tree' && typeof window.wishTreeLoad === 'function') {
+    window.wishTreeLoad();
   }
 };
 </script>
