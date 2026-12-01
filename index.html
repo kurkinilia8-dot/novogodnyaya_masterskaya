@@ -239,8 +239,34 @@ body.polar-game-fullscreen #polarExpressFrame{
 .wish-tree-art-fallback{background:transparent}
 @media(max-width:600px){.wish-tree-stage{width:100%;max-width:none;aspect-ratio:1086/1448}}
 </style>
+<style id="myYearReferenceTheme">
+:root{--bg:#0b0b28;--paper:rgba(27,27,67,.82);--ink:#fff;--muted:#b8b7d2;--line:rgba(255,255,255,.14);--green:#7949f4;--green2:#9d75ff;--coral:#c9a4ff;--gold:#f0d18a;--shadow:0 30px 90px rgba(0,0,0,.35)}
+body{background:radial-gradient(900px 640px at 85% 12%,rgba(121,73,244,.22),transparent 70%),linear-gradient(#0b0b28 0,#121239 520px,#0b0b28 100%);color:#fff;font-family:"DM Sans",Arial,sans-serif}
+.topbar{padding-top:30px}.brand-mark{background:linear-gradient(145deg,#9d75ff,#6330d8);box-shadow:0 0 28px rgba(121,73,244,.45);color:#fff}.brand-title{color:#fff}.brand-sub,.top-note{color:#c1c0da}.top-note{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.main-nav{padding-bottom:24px}.nav-tab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#d9d7ed;box-shadow:0 8px 24px rgba(0,0,0,.12)}.nav-tab:hover{border-color:#c9a4ff;background:rgba(121,73,244,.18)}.nav-tab.active{background:#7949f4;border-color:#9d75ff;box-shadow:0 8px 26px rgba(121,73,244,.42);color:#fff}
+.panel,.feature-wrap{background:rgba(26,26,64,.84);border-color:rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.22);backdrop-filter:blur(12px)}.section{border-color:rgba(255,255,255,.12)}.section-title,.preview-title,.field-label{color:#d7d5e9}.step,.hint,.preview-size{color:#a7a5c0}.preview-size{background:rgba(255,255,255,.10)}
+textarea,.text-input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}.textarea:focus,textarea:focus,.text-input:focus{border-color:#9d75ff;box-shadow:0 0 0 3px rgba(121,73,244,.22);background:rgba(255,255,255,.10)}.preset{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#d6d2eb}.preset:hover{background:rgba(121,73,244,.2);border-color:#9d75ff}.pic{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}.pic:hover{background:rgba(121,73,244,.16);border-color:#9d75ff}.pic.active{border-color:#c9a4ff;background:rgba(121,73,244,.22);box-shadow:0 0 0 3px rgba(121,73,244,.25)}.upload{background:rgba(255,255,255,.06);border-color:rgba(201,164,255,.55);color:#d5c8ff}.btn-save{background:linear-gradient(135deg,#8a5cff,#6330d8);box-shadow:0 10px 24px rgba(121,73,244,.3)}.btn-secondary,.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#e7e4f4}
+.feature-heading h1,.game-start-card h2,.tree-tools h3,.quiz-card h2{color:#fff}.feature-heading p,.groundhog-game-subtitle,.feature-heading .eyebrow{color:#c2c0d7}.eyebrow{color:#c9a4ff}.game-stats,.game-controls{color:#b6b5cf}.game-stats strong{color:#fff}.game-start-card{background:rgba(255,255,255,.95);color:#242144}.game-start-card h2{color:#30235c}.game-start-card p{color:#716c88}
+.fortune-card,.quiz-card,.cozy-card,.tree-tools{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}.fortune-result{color:#fff!important}.quiz-option{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eeeafa}.quiz-option:hover{border-color:#9d75ff}.cozy-status,.cozy-tip,.tree-tools p{color:#c0bed6}.wish-tree-wrap,.wish-tree-dialog{color:#31264e}
+.groundhog-game-card{background:linear-gradient(145deg,rgba(121,73,244,.25),rgba(255,255,255,.08));border-color:rgba(201,164,255,.32);color:#fff;box-shadow:0 15px 40px rgba(0,0,0,.22)}.groundhog-game-card h3{color:#fff}.groundhog-game-card p{color:#d0cde2}.groundhog-game-card:hover,.groundhog-game-card:focus-visible{border-color:#c9a4ff;box-shadow:0 18px 45px rgba(121,73,244,.3)}.groundhog-game-topbar h2{color:#fff}.groundhog-game-puzzle-help{color:#c0bed6}.groundhog-game-result{background:rgba(255,255,255,.10);color:#eeeafa;border:1px solid rgba(255,255,255,.14)}
+.music-launch{background:linear-gradient(135deg,#8a5cff,#6330d8);box-shadow:0 10px 30px rgba(121,73,244,.38)}
+.snow-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.62;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1.4px,transparent 1.8px),radial-gradient(circle,rgba(220,220,255,.75) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.65) 0 1.8px,transparent 2.2px);background-size:120px 140px,190px 220px,280px 310px;background-position:10px -120px,70px -220px,140px -300px;animation:snowfallA 18s linear infinite}.snow-layer:after{content:"";position:absolute;inset:-100% 0 0;background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1.2px,transparent 1.7px),radial-gradient(circle,rgba(201,164,255,.55) 0 1px,transparent 1.6px);background-size:160px 180px,240px 260px;background-position:30px 0,120px 40px;animation:snowfallB 25s linear infinite;transform:rotate(4deg)}body>.snow-layer~header,body>.snow-layer~nav,body>.snow-layer~.view-section,body>.snow-layer~.music-launch{position:relative;z-index:1}@keyframes snowfallA{to{background-position:50px 100vh,20px calc(100vh + 120px),220px calc(100vh + 180px)}}@keyframes snowfallB{to{transform:translate3d(-35px,100vh,0) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.snow-layer,.snow-layer:after{animation:none}}
+.postcard:after{display:none!important}.postcard:before{inset:24px;border-color:rgba(255,255,255,.18)}.card-customization{display:grid;gap:10px}.custom-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9c6df;margin-top:7px}.card-backgrounds{display:flex;gap:8px;flex-wrap:wrap}.card-bg-choice{width:38px;height:30px;border:2px solid transparent;border-radius:10px;cursor:pointer;box-shadow:0 3px 10px #0003}.card-bg-choice.active{border-color:#fff;box-shadow:0 0 0 2px #9d75ff,0 4px 12px #0004}.card-bg-violet{background:linear-gradient(135deg,#9d75ff,#4f259d)}.card-bg-midnight{background:radial-gradient(circle,#f5d66e 1px,transparent 2px),linear-gradient(145deg,#29366f,#0b0b28);background-size:12px 12px,100% 100%}.card-bg-snow{background:linear-gradient(145deg,#f7f5ff,#b8c8ed)}.card-bg-holly{background:linear-gradient(145deg,#2d7c68,#102f3b)}.card-bg-candy{background:linear-gradient(145deg,#d95d83,#6e2d72)}.card-layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.layout-choice{border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.06);color:#d9d6e9;padding:8px 5px;font-size:10px}.layout-choice.active{border-color:#c9a4ff;background:rgba(121,73,244,.28);color:#fff}.postcard.card-bg-violet{background:linear-gradient(145deg,#9d75ff,#4f259d);color:#fff}.postcard.card-bg-midnight{background-color:#0b0b28;background-image:radial-gradient(circle,#f5d66e 1.7px,transparent 2px),radial-gradient(circle,#c9a4ff 1px,transparent 1.5px),linear-gradient(145deg,#29366f,#0b0b28);background-size:34px 34px,53px 53px,100% 100%;background-position:0 0,16px 21px,0 0;background-repeat:repeat,repeat,no-repeat;color:#fff}.postcard.card-bg-snow{background:linear-gradient(145deg,#f7f5ff,#b8c8ed);color:#27315d}.postcard.card-bg-holly{background:linear-gradient(145deg,#2d7c68,#102f3b);color:#f5f4ff}.postcard.card-bg-candy{background:linear-gradient(145deg,#d95d83,#6e2d72);color:#fff}.postcard.layout-center{flex-direction:column;gap:22px;text-align:center;padding:54px 86px}.postcard.layout-center .card-media{width:220px;height:215px;flex:0 0 215px}.postcard.layout-center .card-body{flex:0 1 auto;text-align:center;max-width:700px}.postcard.layout-right{flex-direction:row-reverse}.postcard.layout-left{flex-direction:row}.postcard.card-bg-violet .card-title,.postcard.card-bg-violet .card-sign,.postcard.card-bg-midnight .card-title,.postcard.card-bg-midnight .card-sign{color:#f5d66e}.postcard.card-bg-snow .card-title,.postcard.card-bg-snow .card-sign{color:#5f54b7}.postcard.card-bg-holly .card-title,.postcard.card-bg-holly .card-sign{color:#f0d18a}.postcard.card-bg-candy .card-title,.postcard.card-bg-candy .card-sign{color:#ffd2e0}
+@media(max-width:780px){.topbar{padding-top:20px}.panel,.feature-wrap{backdrop-filter:none}}
+</style>
+<style id="starryCardBackgroundPatch">
+.card-bg-midnight{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23f5d66e'%3E%3Cpath d='M28 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z'/%3E%3Cpath d='M132 62l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3C/g%3E%3Cg fill='%23c9a4ff'%3E%3Cpath d='M82 105l4 13 13 4-13 4-4 13-4-13-13-4 13-4z'/%3E%3Cpath d='M158 145l2 7 7 2-7 2-2 7-2-7-7-2 7-2z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(145deg,#29366f,#0b0b28);background-size:180px 180px,100% 100%;background-repeat:repeat,no-repeat}.postcard.card-bg-midnight{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23f5d66e'%3E%3Cpath d='M35 15l4 14 14 4-14 4-4 14-4-14-14-4 14-4z'/%3E%3Cpath d='M165 70l3 10 10 3-10 3-3 10-3-10-10-3 10-3z'/%3E%3C/g%3E%3Cg fill='%23c9a4ff'%3E%3Cpath d='M95 132l4 14 14 4-14 4-4 14-4-14-14-4 14-4z'/%3E%3Cpath d='M190 185l2 8 8 2-8 2-2 8-2-8-8-2 8-2z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(145deg,#29366f,#0b0b28);background-size:220px 220px,100% 100%;background-repeat:repeat,no-repeat}
+</style>
+<style id="wishTreeVisualPatch">
+.wish-tree-dialog textarea,.wish-tree-dialog input{color:#30264b!important;background:#fff!important;border-color:#d8cde8!important}.wish-tree-dialog textarea::placeholder,.wish-tree-dialog input::placeholder{color:#8a8198!important}.wish-tree-card{width:clamp(76px,14%,112px)!important;min-height:52px!important;padding:10px 11px 9px!important;border:1px solid rgba(210,186,255,.52)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(55,49,104,.96),rgba(27,27,69,.94))!important;box-shadow:0 8px 20px rgba(5,5,28,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;color:#fff!important;font:700 clamp(8px,1.12vw,12px)/1.25 "DM Sans",sans-serif!important;text-align:left!important}.wish-tree-card:before{top:-12px!important;height:12px!important;border-left:1px solid #d8b5ff!important}.wish-tree-card:after{top:4px!important;right:8px!important;left:auto!important;transform:none!important;color:#e9ccff!important;font-size:10px!important;text-shadow:0 0 8px #9d75ff}.wish-tree-card:hover,.wish-tree-card:focus-visible{transform:translate(-50%,-50%) scale(1.06)!important;border-color:#e0caff!important;outline:2px solid rgba(201,164,255,.75)!important;box-shadow:0 12px 28px rgba(10,7,38,.5),0 0 18px rgba(121,73,244,.28)!important}@media(max-width:600px){.wish-tree-card{width:clamp(62px,18%,92px)!important;min-height:42px!important;padding:7px 8px!important;font-size:clamp(7px,1.8vw,9px)!important;border-radius:11px!important}}
+</style>
+<style id="wishTreeModalVisualPatch">
+.wish-tree-cards{pointer-events:auto!important}.wish-tree-modal{position:fixed!important;z-index:2000!important}.wish-tree-modal.open{display:flex!important}.wish-tree-dialog:not(.card-dialog){color:#30264b;background:#fffefa;position:relative;z-index:2001}.wish-tree-dialog.card-dialog{background:linear-gradient(145deg,rgba(46,43,92,.98),rgba(20,20,57,.98))!important;border:1px solid rgba(210,186,255,.58)!important;border-radius:24px!important;box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 35px rgba(121,73,244,.28)!important;color:#fff!important}.wish-tree-dialog.card-dialog h2{color:#fff!important;font-family:"DM Sans",sans-serif;font-weight:800;letter-spacing:-.02em}.wish-tree-dialog.card-dialog .wish-tree-full-message{color:#fff!important;font-family:"DM Sans",sans-serif;font-size:clamp(20px,4vw,30px);font-weight:700;line-height:1.35}.wish-tree-dialog.card-dialog .wish-tree-author{color:#d7b9ff!important}.music-launch{position:fixed!important;right:22px!important;bottom:22px!important;left:auto!important;top:auto!important;z-index:1000!important}
+@media(max-width:520px){.music-launch{right:12px!important;bottom:12px!important}}
+</style>
 </head>
 <body>
+<div class="snow-layer" aria-hidden="true"></div>
 <header class="topbar">
   <div class="brand">
     <div class="brand-mark">✳</div>
@@ -263,9 +289,14 @@ body.polar-game-fullscreen #polarExpressFrame{
 <section class="view-section" id="view-cards">
 <div class="app">
   <aside class="panel controls">
-    <section class="section">
-      <div class="section-head"><div class="section-title">Оформление</div><span class="step">01 / 04</span></div>
-      <div class="templates" id="templates"></div>
+    <section class="section card-customization" aria-label="Дополнительная настройка открытки">
+      <div class="section-head"><div class="section-title">Настроить открытку</div><span class="step">01+ / 04</span></div>
+      <label class="field-label" for="titleInput">Заголовок</label>
+      <input class="text-input" type="text" id="titleInput" maxlength="48" placeholder="С Новым годом!">
+      <div class="custom-label">Фон</div><div class="card-backgrounds" id="cardBackgrounds" role="group" aria-label="Выбор фона">
+        <button type="button" class="card-bg-choice card-bg-violet" data-card-bg="card-bg-violet" aria-label="Фиолетовый фон"></button><button type="button" class="card-bg-choice card-bg-midnight" data-card-bg="card-bg-midnight" aria-label="Звёздная ночь"></button><button type="button" class="card-bg-choice card-bg-snow" data-card-bg="card-bg-snow" aria-label="Снежный фон"></button><button type="button" class="card-bg-choice card-bg-holly" data-card-bg="card-bg-holly" aria-label="Хвойный фон"></button><button type="button" class="card-bg-choice card-bg-candy" data-card-bg="card-bg-candy" aria-label="Праздничный фон"></button>
+      </div>
+      <div class="custom-label">Расположение</div><div class="card-layouts" id="cardLayouts" role="group" aria-label="Расположение сурка"><button type="button" class="layout-choice" data-card-layout="layout-left">◧ Слева</button><button type="button" class="layout-choice" data-card-layout="layout-center">▣ По центру</button><button type="button" class="layout-choice" data-card-layout="layout-right">◨ Справа</button></div>
     </section>
     <section class="section">
       <div class="section-head"><div class="section-title">Сурок-маскот</div><span class="step">02 / 04</span></div>
@@ -418,7 +449,7 @@ const PRESETS=[
  {label:'Волшебство',text:'Пусть новый год будет щедрым на чудеса, добрые встречи и исполнение желаний!'}
 ];
 const USER_STICKERS=[];
-const state={template:'lilac',image:"01_surok_s_podarkom",text:'Пусть Новый год принесёт радость, тепло и много счастливых моментов!',sign:'С наилучшими пожеланиями!'};
+const state={template:'lilac',image:"01_surok_s_podarkom",text:'Пусть Новый год принесёт радость, тепло и много счастливых моментов!',sign:'С наилучшими пожеланиями!',title:'С Новым годом!',background:'card-bg-violet',layout:'layout-left'};
 
 function fitCard(){
  const outer=document.querySelector('.postcard-outer'),card=document.getElementById('postcard');
@@ -429,7 +460,7 @@ function fitCard(){
 function render(){
  const card=document.getElementById('postcard'),tmpl=TEMPLATES.find(x=>x.id===state.template)||TEMPLATES[0];
  state.template=tmpl.id;
- card.className='postcard t-'+state.template+(tmpl.layout==='center'?' center':tmpl.layout==='reverse'?' reverse':'');
+ card.className='postcard t-'+state.template+' '+(state.background||'')+' '+(state.layout||(tmpl.layout==='center'?'layout-center':tmpl.layout==='reverse'?'layout-right':'layout-left'));
  const media=document.getElementById('cardMedia');
  if(state.image==='none'){media.style.display='none';card.classList.add('no-image');}
  else{
@@ -437,10 +468,13 @@ function render(){
   const sticker=BUILTIN_STICKERS.find(x=>x.id===state.image) || USER_STICKERS.find(x=>x.id===state.image);
   media.innerHTML=sticker?`<img src="${sticker.src}" alt="">`:'';
  }
+ document.getElementById('cardTitle').textContent=state.title||'С Новым годом!';
  document.getElementById('cardText').textContent=state.text;
  document.getElementById('cardSign').textContent=state.sign;
  document.querySelectorAll('.tmpl').forEach(x=>x.classList.toggle('active',x.dataset.tmpl===state.template));
  document.querySelectorAll('.pic').forEach(x=>x.classList.toggle('active',x.dataset.pic===state.image));
+ document.querySelectorAll('.card-bg-choice').forEach(x=>x.classList.toggle('active',x.dataset.cardBg===state.background));
+ document.querySelectorAll('.layout-choice').forEach(x=>x.classList.toggle('active',x.dataset.cardLayout===state.layout));
  fitCard();
 }
 function renderGallery(){
@@ -522,7 +556,7 @@ async function shareImage(){
 }
 function init(){
  const tmplRoot=document.getElementById('templates');
- TEMPLATES.forEach(t=>{
+ if(tmplRoot) TEMPLATES.forEach(t=>{
   const el=document.createElement('button');el.type='button';el.className='tmpl t-'+t.id;el.dataset.tmpl=t.id;
   el.innerHTML=`<span>${t.name}</span>`;el.addEventListener('click',()=>{state.template=t.id;render();});tmplRoot.appendChild(el);
  });
@@ -535,6 +569,10 @@ function init(){
  textInput.addEventListener('input',e=>{state.text=e.target.value;render();});
  const signInput=document.getElementById('signInput');signInput.value=state.sign;
  signInput.addEventListener('input',e=>{state.sign=e.target.value;render();});
+ const titleInput=document.getElementById('titleInput');titleInput.value=state.title;
+ titleInput.addEventListener('input',e=>{state.title=e.target.value;render();});
+ document.querySelectorAll('.card-bg-choice').forEach(b=>b.addEventListener('click',()=>{state.background=b.dataset.cardBg;render();}));
+ document.querySelectorAll('.layout-choice').forEach(b=>b.addEventListener('click',()=>{state.layout=b.dataset.cardLayout;render();}));
  document.getElementById('uploadInput').addEventListener('change',e=>{
   Array.from(e.target.files||[]).forEach((file,index)=>{
    if(!file.type.startsWith('image/'))return;
@@ -758,7 +796,7 @@ init();
  }
  function modal(id,open){const el=$(id);el.classList.toggle('open',open);el.setAttribute('aria-hidden',String(!open));}
  function updatePreview(){const message=$('wishTreeMessage').value,author=$('wishTreeAuthor').value.trim()||'Тайный Санта';$('wishTreeMessageCount').textContent=message.length+' / 250';$('wishTreeAuthorCount').textContent=$('wishTreeAuthor').value.length+' / 40';$('wishTreePreviewMessage').textContent=message.trim()||'Ваше пожелание появится здесь.';$('wishTreePreviewAuthor').textContent=author;}
- function openForm(){if(!configured()){setStatus('Сначала подключите Supabase: URL и публичный ключ указаны в конце файла.',true);return;}$('wishTreeForm').reset();$('wishTreeFormNotice').textContent='';updatePreview();modal('wishTreeFormModal',true);$('wishTreeMessage').focus();}
+ function openForm(){if(!configured()){setStatus('Сначала подключите Supabase: URL и публичный ключ указаны в конце файла.',true);return;}$('wishTreeForm').reset();$('wishTreeMessage').value='';$('wishTreeAuthor').value='';$('wishTreeFormNotice').textContent='';updatePreview();modal('wishTreeFormModal',true);$('wishTreeMessage').focus();}
  function openCard(card){$('wishTreeFullMessage').textContent=card.message;$('wishTreeFullAuthor').textContent='— '+(card.author_name||'Тайный Санта');modal('wishTreeCardModal',true);}
  $('wishTreeAdd').addEventListener('click',openForm);$('wishTreePrevSide').addEventListener('click',()=>{state.side=0;render();});$('wishTreeNextSide').addEventListener('click',()=>{state.side=1;render();});
  document.querySelectorAll('[data-wish-close]').forEach(button=>button.addEventListener('click',()=>modal('wishTreeFormModal',false)));document.querySelectorAll('[data-wish-card-close]').forEach(button=>button.addEventListener('click',()=>modal('wishTreeCardModal',false)));
