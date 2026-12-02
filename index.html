@@ -295,13 +295,27 @@ body.polar-game-fullscreen .workshop-feature-body,body.polar-game-fullscreen .wo
 <style id="workshopOrbitFloat">
 @keyframes workshopOrbitFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
 @keyframes workshopOrbitFloatAlt{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5px,-6px,0)}}
-.workshop-orbit-button{animation:workshopOrbitFloat 5.8s ease-in-out infinite}
+.workshop-orbit-button{animation:workshopOrbitFloat 5.8s ease-in-out infinite;translate:var(--orbit-scroll-x,0px) var(--orbit-scroll-y,0px)}
 .orbit-games,.orbit-quiz{animation-name:workshopOrbitFloatAlt;animation-duration:6.7s;animation-delay:-1.8s}
 .orbit-cozy{animation-duration:7.4s;animation-delay:-2.6s}
 .orbit-fortune,.orbit-polar{animation-duration:6.3s;animation-delay:-3.1s}
 .workshop-orbit-button:hover{animation-play-state:paused}
 @media(max-width:700px){.workshop-orbit-button{animation:none}}
 @media(prefers-reduced-motion:reduce){.workshop-orbit-button{animation:none}}
+@media(min-width:701px){.workshop-orbit-actions{position:fixed!important;top:0!important;bottom:0!important;left:max(0px,calc((100vw - 1060px)/2))!important;right:max(0px,calc((100vw - 1060px)/2))!important;z-index:1100!important}}
+</style>
+<style id="wishTreeFormTypographyPatch">
+.wish-tree-dialog,.wish-tree-dialog *{font-family:"DM Sans",Arial,sans-serif!important}
+.wish-tree-dialog textarea,.wish-tree-dialog input{border-radius:20px!important}
+</style>
+<style id="workshopOrbitGlow">
+.workshop-orbit-button{box-shadow:0 10px 28px #09062688,0 0 22px rgba(121,73,244,.34),0 0 46px rgba(121,73,244,.14)!important}
+.workshop-orbit-button:hover{box-shadow:0 14px 34px #5c34cf66,0 0 28px rgba(201,164,255,.58),0 0 58px rgba(121,73,244,.24)!important}
+</style>
+<style id="workshopTypographyPatch">
+body{font-family:"DM Sans",Arial,sans-serif!important}
+body :not(#view-polar):not(#view-polar *){font-family:"DM Sans",Arial,sans-serif!important}
+.wish-tree-dialog textarea,.wish-tree-dialog input{border-radius:20px!important}
 </style>
 </head>
 <body>
@@ -997,6 +1011,52 @@ document.getElementById('musicLaunch').addEventListener('click', function () {
   function close(){if(!current)return;const target=current;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('workshop-feature-open');if(home){home.insertBefore(target,next&&next.parentNode===home?next:null)}target.classList.remove('active');current=null;home=null;next=null;}
   window.openWorkshopFeature=function(view){const target=document.getElementById('view-'+view);if(!target||!modal||view==='wish-tree')return;if(current)close();home=target.parentNode;next=target.nextSibling;current=target;title.textContent=labels[view]||'Раздел мастерской';body.appendChild(target);target.classList.add('active');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('workshop-feature-open');if(view==='games'&&typeof window.drawGameScene==='function')window.drawGameScene();if(view==='wish-tree'&&typeof window.wishTreeLoad==='function')window.wishTreeLoad();};
   document.querySelectorAll('[data-feature-view]').forEach(button=>button.addEventListener('click',()=>openWorkshopFeature(button.dataset.featureView)));closeButton.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+
+<script id="workshopOrbitScroll">
+(function(){
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('.workshop-orbit-button'));
+  if(!buttons.length)return;
+  var ticking=false;
+  function update(){
+    var y=window.scrollY||window.pageYOffset||0;
+    var shift=Math.max(-26,Math.min(26,y*.07));
+    buttons.forEach(function(button,index){
+      var direction=index%2===0?1:-1;
+      button.style.setProperty('--orbit-scroll-x',(shift*direction*.42).toFixed(2)+'px');
+      button.style.setProperty('--orbit-scroll-y',(-shift).toFixed(2)+'px');
+    });
+    ticking=false;
+  }
+  function onScroll(){if(!ticking){window.requestAnimationFrame(update);ticking=true;}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  update();
+})();
+</script>
+
+<script id="workshopOrbitViewportLock">
+(function(){
+  var layer=document.querySelector('.workshop-orbit-actions');
+  if(!layer||!layer.parentNode)return;
+  var anchor=document.createComment('workshop-orbit-anchor');
+  layer.parentNode.insertBefore(anchor,layer);
+  var media=window.matchMedia('(min-width:701px)');
+  function sync(){
+    if(media.matches){
+      if(layer.parentNode!==document.body)document.body.appendChild(layer);
+      layer.style.position='fixed';
+      layer.style.inset='0';
+      layer.style.zIndex='1100';
+    }else{
+      if(layer.parentNode===document.body)anchor.parentNode.insertBefore(layer,anchor.nextSibling);
+      layer.style.position='';
+      layer.style.inset='';
+      layer.style.zIndex='';
+    }
+  }
+  if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);
+  sync();
 })();
 </script>
 
