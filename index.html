@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c2a">
-<title>Новогодняя мастерская — генератор открыток</title>
+<title>Новогодняя мастерская</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -311,11 +311,32 @@ body.polar-game-fullscreen .workshop-feature-body,body.polar-game-fullscreen .wo
 <style id="workshopOrbitGlow">
 .workshop-orbit-button{box-shadow:0 10px 28px #09062688,0 0 22px rgba(121,73,244,.34),0 0 46px rgba(121,73,244,.14)!important}
 .workshop-orbit-button:hover{box-shadow:0 14px 34px #5c34cf66,0 0 28px rgba(201,164,255,.58),0 0 58px rgba(121,73,244,.24)!important}
+@media(min-width:701px){.orbit-cozy span{font-size:12px!important}}
+.orbit-vision.vision-board-cta{left:-35px;right:auto;top:500px;bottom:auto;background:linear-gradient(135deg,#8b5cff,#6330d8)!important;border:1px solid #b89aff!important;border-radius:15px!important;padding:13px 22px!important;font-size:13px!important;box-shadow:0 8px 24px #5c34cf66,0 0 22px rgba(121,73,244,.34)!important}
+.orbit-vision.vision-board-cta:hover{background:linear-gradient(135deg,#8b5cff,#6330d8)!important;box-shadow:0 11px 30px #5c34cf88,0 0 28px rgba(201,164,255,.58)!important}
+@media(max-width:1100px) and (min-width:701px){.orbit-vision.vision-board-cta{left:0;right:auto}}
+@media(max-width:700px){.orbit-vision.vision-board-cta{left:auto;right:auto;top:auto;padding:10px 8px!important;font-size:10px!important;border-radius:28px!important}}
 </style>
 <style id="workshopTypographyPatch">
 body{font-family:"DM Sans",Arial,sans-serif!important}
 body :not(#view-polar):not(#view-polar *){font-family:"DM Sans",Arial,sans-serif!important}
 .wish-tree-dialog textarea,.wish-tree-dialog input{border-radius:20px!important}
+</style>
+<style id="workshopWelcomeStyles">
+.workshop-welcome{position:fixed;left:24px;bottom:28px;z-index:1200;width:min(280px,calc(100vw - 48px));padding:16px 42px 16px 16px;border:1px solid rgba(201,164,255,.62);border-radius:22px;background:linear-gradient(145deg,rgba(46,35,100,.96),rgba(24,20,61,.96));box-shadow:0 14px 38px rgba(7,5,35,.48),0 0 24px rgba(121,73,244,.3);color:#f6f2ff;animation:workshopWelcomeIn .45s ease-out both}
+.workshop-welcome[hidden]{display:none}
+.workshop-welcome-character{position:absolute;left:-18px;top:-48px;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35));animation:workshopWelcomeBob 2.8s ease-in-out infinite}
+.workshop-welcome p{margin:0;font-size:12px;line-height:1.45;font-weight:600}
+.workshop-welcome strong{display:block;margin-bottom:4px;color:#d9c5ff;font-size:13px}
+.workshop-welcome-close{position:absolute;top:8px;right:9px;width:25px;height:25px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.workshop-welcome-arrow{position:absolute;right:-38px;top:18px;color:#d7b9ff;font-size:30px;line-height:1;transform:rotate(-18deg);filter:drop-shadow(0 0 8px rgba(201,164,255,.7))}
+@keyframes workshopWelcomeIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes workshopWelcomeBob{50%{transform:translateY(-5px) rotate(-4deg)}}
+@media(max-width:700px){.workshop-welcome{left:12px;right:12px;bottom:78px;width:auto}.workshop-welcome-arrow{right:18px;top:-28px;transform:rotate(-65deg)}.workshop-welcome-character{left:4px;top:-42px;width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.workshop-welcome,.workshop-welcome-character{animation:none}}
+</style>
+<style id="postcardTitlePatch">
+#cardTitle{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -325,7 +346,6 @@ body :not(#view-polar):not(#view-polar *){font-family:"DM Sans",Arial,sans-serif
     <div class="brand-mark">✳</div>
     <div><div class="brand-title">Новогодняя мастерская</div><div class="brand-sub">ДОБАВЬ НЕМНОГО НАСТРОЕНИЯ</div></div>
   </div>
-  <button type="button" class="vision-board-cta" onclick="openWorkshopFeature('vision-board')">✨ Создать свою карту желаний 2027</button>
   <div class="top-note">✦ Немного волшебства своими руками</div>
 </header>
 
@@ -456,6 +476,7 @@ body :not(#view-polar):not(#view-polar *){font-family:"DM Sans",Arial,sans-serif
       <button type="button" class="workshop-orbit-button orbit-cozy" data-feature-view="tree">☕ <span>Уютная минутка</span></button>
       <button type="button" class="workshop-orbit-button orbit-fortune" data-feature-view="fortune">🔮 <span>Предсказания</span></button>
       <button type="button" class="workshop-orbit-button orbit-quiz" data-feature-view="quiz">🧩 <span>Квиз</span></button>
+      <button type="button" class="workshop-orbit-button orbit-vision vision-board-cta" data-feature-view="vision-board">✨ Создать свою карту желаний 2027</button>
       <button type="button" class="workshop-orbit-button orbit-polar" data-feature-view="polar">🚂 <span>Полярный экспресс</span></button>
     </div>
     <div class="feature-heading"><span class="eyebrow">ТЁПЛЫЕ СЛОВА ОТ КОЛЛЕГ</span><h1>Ёлка пожеланий</h1><p>Оставьте небольшую новогоднюю открытку — она появится на общей ёлке.</p></div>
@@ -996,12 +1017,27 @@ window.showWorkshopView = function(viewName) {
 <div class="workshop-feature-modal" id="workshopFeatureModal" aria-hidden="true"><div class="workshop-feature-dialog" role="dialog" aria-modal="true" aria-labelledby="workshopFeatureTitle"><div class="workshop-feature-topbar"><span id="workshopFeatureTitle">Раздел мастерской</span><button type="button" class="workshop-feature-close" id="workshopFeatureClose" aria-label="Закрыть">×</button></div><div class="workshop-feature-body" id="workshopFeatureBody"></div></div></div>
 
 <button type="button" class="music-launch" id="musicLaunch" aria-label="Открыть новогоднюю музыку на Pixabay" title="Christmas Cinematic Dream Piano — Good_B_Music">♫ Слушать новогоднюю музыку</button>
+<div class="workshop-welcome" id="workshopWelcome" role="dialog" aria-label="Подсказка по мастерской">
+  <img class="workshop-welcome-character" id="workshopWelcomeSticker" alt="Сурок из открыток" aria-hidden="true">
+  <button type="button" class="workshop-welcome-close" id="workshopWelcomeClose" aria-label="Закрыть подсказку">×</button>
+  <strong>Привет! Я Сурок-проводник</strong>
+  <p>Все светящиеся элементы вокруг ёлки кликабельны. Нажми на любую кнопку и загляни внутрь.</p>
+  <span class="workshop-welcome-arrow" aria-hidden="true">↗</span>
+</div>
 <script>
 /* Трек доступен для бесплатного использования по лицензии Pixabay.
    Кнопка открывает официальный плеер композиции на Pixabay. */
 document.getElementById('musicLaunch').addEventListener('click', function () {
   window.open('https://music.yandex.ru/playlists/0212800a-fda1-29c9-524a-050975b2b4a8?ref_id=5B4EF426-C1F0-442D-97A5-79D93FDE6C63&utm_medium=copy_link', '_blank', 'noopener,noreferrer');
 });
+</script>
+
+<script id="workshopWelcomeController">
+(function(){
+  var welcome=document.getElementById('workshopWelcome'),close=document.getElementById('workshopWelcomeClose'),sticker=document.getElementById('workshopWelcomeSticker');
+  if(sticker&&typeof BUILTIN_STICKERS!=='undefined'&&BUILTIN_STICKERS[6])sticker.src=BUILTIN_STICKERS[6].src;
+  if(welcome&&close)close.addEventListener('click',function(){welcome.hidden=true;});
+})();
 </script>
 
 <script id="workshopOrbitController">
