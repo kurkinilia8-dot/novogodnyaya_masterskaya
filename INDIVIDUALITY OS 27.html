@@ -727,7 +727,7 @@ function detectMode(){
   const m = params.get('mode');
   if (m === 'presenter') return 'presenter';
   if (m === 'personal') return 'personal';
-  return window.location.protocol === 'file:' ? 'presenter' : 'personal';
+  return 'presenter';
 }
 const MODE = detectMode();
 
@@ -1144,7 +1144,7 @@ function mountPersonal(){
     <div class="topbar">
       <div class="brand">${CONFIG.PRODUCT_NAME}</div>
       <div class="stage-progress"></div>
-      <div class="topbar-right"><button class="icon-btn" data-action="back-to-workshop" title="Вернуться в Новогоднюю мастерскую" aria-label="Вернуться в Новогоднюю мастерскую">←</button></div>
+      <div class="topbar-right"></div>
     </div>
     <div id="screen-container"></div>
   `;
