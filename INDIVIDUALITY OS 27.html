@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0518">
+<title>INDIVIDUALITY OS 27 — Holiday Edition</title>
+<style>
+/* ============================================================
+   BASE / TOKENS
+   ============================================================ */
+:root{
+  --bg-deep:#0a0518;
+  --bg-mid:#150a2e;
+  --bg-purple:#241046;
+  --lavender:#b8a4e8;
+  --lavender-bright:#d8c8ff;
+  --ice:#a8e0ff;
+  --silver:#e8e4f5;
+  --milk:#f5f2ff;
+  --gold:#ffd88a;
+  --gold-bright:#ffe9b8;
+  --pine:#2a5a4a;
+  --line:rgba(184,164,232,.15);
+  --line-strong:rgba(184,164,232,.32);
+  --panel:rgba(30,15,60,.55);
+  --panel-strong:rgba(42,22,82,.72);
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-deep);
+  color:var(--milk);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img,svg{display:block;max-width:100%}
+
+/* ============================================================
+   BACKGROUND LAYERS
+   ============================================================ */
+#bg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 8%,rgba(130,90,220,.28),transparent 60%),
+    radial-gradient(ellipse 55% 45% at 82% 18%,rgba(100,170,255,.16),transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 105%,rgba(170,110,225,.24),transparent 65%),
+    linear-gradient(180deg,#14082b 0%,#1a0b33 42%,#0d0620 100%);
+}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none;display:block;width:100%;height:100%}
+
+/* floating ornaments */
+.ornaments{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ornament{position:absolute;opacity:.55;filter:drop-shadow(0 0 18px rgba(180,150,255,.45))}
+.ornament svg{width:100%;height:100%}
+.orn-1{top:8%;left:6%;width:34px;height:34px;animation:drift 18s ease-in-out infinite}
+.orn-2{top:14%;right:9%;width:26px;height:26px;animation:drift 22s ease-in-out infinite reverse}
+.orn-3{bottom:12%;left:10%;width:42px;height:42px;animation:drift 26s ease-in-out infinite;opacity:.4}
+.orn-4{bottom:16%;right:7%;width:30px;height:30px;animation:drift 20s ease-in-out infinite reverse;opacity:.45}
+.orn-5{top:46%;right:4%;width:22px;height:22px;animation:drift 24s ease-in-out infinite;opacity:.35}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  33%{transform:translate(14px,-18px) rotate(8deg)}
+  66%{transform:translate(-10px,12px) rotate(-6deg)}
+}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#app{
+  position:relative;z-index:2;
+  height:100vh;height:100dvh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.topbar{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(14px,3vw,28px);
+  z-index:20;
+  pointer-events:none;
+}
+.topbar>*{pointer-events:auto}
+.brand{
+  font-family:var(--font-mono);
+  font-size:11px;letter-spacing:.24em;
+  color:rgba(184,164,232,.8);
+  white-space:nowrap;
+}
+.stage-progress{display:flex;align-items:center;gap:12px}
+.stage-bar{
+  width:clamp(90px,16vw,220px);height:4px;border-radius:4px;
+  background:rgba(184,164,232,.18);overflow:hidden;
+}
+.stage-fill{
+  height:100%;width:0%;border-radius:4px;
+  background:linear-gradient(90deg,var(--lavender),var(--gold));
+  transition:width .5s cubic-bezier(.22,.61,.36,1);
+  box-shadow:0 0 12px rgba(255,216,138,.6);
+}
+.stage-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;
+  color:rgba(184,164,232,.75);white-space:nowrap;
+}
+.topbar-right{display:flex;gap:8px}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:rgba(220,210,255,.7);
+  background:rgba(184,164,232,.08);
+  border:1px solid rgba(184,164,232,.14);
+  transition:all .2s ease;
+}
+.icon-btn:hover{background:rgba(184,164,232,.16);color:var(--milk);border-color:var(--line-strong)}
+
+/* screen container */
+#screen-container{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(64px,9vh,90px) clamp(16px,3vw,40px) clamp(30px,5vh,50px);
+  overflow-y:auto;overflow-x:hidden;
+  position:relative;
+}
+#screen-container::-webkit-scrollbar{width:6px}
+#screen-container::-webkit-scrollbar-thumb{background:rgba(184,164,232,.2);border-radius:6px}
+
+/* bottom nav (presenter) */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(14px,3vw,28px);
+  z-index:20;pointer-events:none;
+}
+.bottom-nav>*{pointer-events:auto}
+.nav-btn{
+  font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.14em;
+  padding:8px 14px;border-radius:10px;
+  color:rgba(200,190,240,.65);
+  background:rgba(20,10,40,.4);
+  border:1px solid rgba(184,164,232,.1);
+  transition:all .2s ease;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-btn:hover:not(:disabled){color:var(--milk);border-color:var(--line-strong);background:rgba(40,22,80,.6)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-body);
+  font-weight:600;font-size:clamp(15px,1.6vw,17px);
+  letter-spacing:.01em;
+  padding:clamp(14px,1.8vh,18px) clamp(24px,3vw,36px);
+  border-radius:16px;
+  transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease,background .25s ease;
+  min-height:52px;
+  white-space:nowrap;
+}
+.btn-primary{
+  color:#1a0a08;
+  background:linear-gradient(135deg,#ffe6a8 0%,#ffd88a 45%,#f0b870 100%);
+  box-shadow:0 8px 28px rgba(255,196,110,.35),0 0 0 1px rgba(255,230,168,.5) inset,0 -2px 0 rgba(140,80,20,.25) inset;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,196,110,.5),0 0 0 1px rgba(255,230,168,.7) inset,0 -2px 0 rgba(140,80,20,.25) inset}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+.btn-primary::after{
+  content:"";position:absolute;inset:0;border-radius:16px;
+  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.6),transparent 60%);
+  opacity:0;transition:opacity .3s ease;pointer-events:none;
+}
+.btn-primary:hover::after{opacity:.5}
+.btn-ghost{
+  color:rgba(220,210,255,.8);
+  background:rgba(184,164,232,.07);
+  border:1px solid rgba(184,164,232,.18);
+}
+.btn-ghost:hover{background:rgba(184,164,232,.14);color:var(--milk);border-color:var(--line-strong)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn-install{position:relative;min-width:220px}
+.btn-install .btn-label{position:relative;z-index:2;transition:opacity .3s ease}
+.btn-install .progress-bar{
+  position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:linear-gradient(90deg,#ffe6a8,#ffb870);
+  z-index:1;border-radius:16px;
+  transition:width 0s;
+}
+.btn-install.loading .btn-label{opacity:.65}
+.btn-install.loading{cursor:progress}
+
+/* ============================================================
+   COVER SCREEN
+   ============================================================ */
+.screen{width:100%;max-width:1000px;text-align:center;animation:screenIn .45s cubic-bezier(.22,.61,.36,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.cover-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;
+  color:var(--gold);
+  padding:8px 18px;border-radius:100px;
+  border:1px solid rgba(255,216,138,.28);
+  background:rgba(255,216,138,.06);
+  margin-bottom:clamp(24px,4vh,40px);
+  animation:pulseSoft 3s ease-in-out infinite;
+}
+.cover-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+@keyframes pulseSoft{0%,100%{box-shadow:0 0 0 0 rgba(255,216,138,0)}50%{box-shadow:0 0 24px 2px rgba(255,216,138,.15)}}
+
+.cover-title{
+  font-size:clamp(38px,7.5vw,92px);
+  font-weight:800;letter-spacing:-.025em;line-height:1;
+  background:linear-gradient(180deg,#fff 0%,var(--lavender-bright) 55%,var(--lavender) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 40px rgba(170,130,255,.45));
+  margin-bottom:12px;
+}
+.cover-subtitle{
+  font-family:var(--font-mono);
+  font-size:clamp(13px,2.2vw,20px);letter-spacing:.4em;
+  color:var(--ice);
+  text-transform:uppercase;
+  margin-bottom:clamp(20px,3.5vh,32px);
+  filter:drop-shadow(0 0 14px rgba(168,224,255,.4));
+}
+.cover-desc{
+  font-size:clamp(16px,2vw,20px);
+  color:rgba(232,228,245,.82);
+  line-height:1.55;
+  max-width:520px;margin:0 auto clamp(28px,5vh,44px);
+}
+.cover-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* ============================================================
+   DIAGNOSTICS
+   ============================================================ */
+.diag-title{
+  font-family:var(--font-mono);
+  font-size:clamp(11px,1.4vw,13px);letter-spacing:.28em;
+  color:var(--ice);text-transform:uppercase;
+  margin-bottom:14px;
+}
+.diag-heading{
+  font-size:clamp(24px,3.4vw,40px);font-weight:700;
+  color:var(--milk);margin-bottom:8px;letter-spacing:-.01em;
+}
+.diag-sub{font-size:clamp(14px,1.8vw,17px);color:rgba(200,190,240,.75);margin-bottom:clamp(28px,4vh,40px)}
+.diag-cards{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,16px);
+  max-width:720px;margin:0 auto clamp(28px,4vh,40px);
+}
+.diag-card{
+  aspect-ratio:3/4;
+  border-radius:16px;
+  background:linear-gradient(160deg,rgba(42,22,82,.7),rgba(20,10,40,.8));
+  border:1px solid rgba(184,164,232,.14);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  animation:diagIn .5s cubic-bezier(.22,.61,.36,1) both;
+}
+.diag-card:nth-child(1){animation-delay:.05s}
+.diag-card:nth-child(2){animation-delay:.12s}
+.diag-card:nth-child(3){animation-delay:.19s}
+.diag-card:nth-child(4){animation-delay:.26s}
+.diag-card:nth-child(5){animation-delay:.33s}
+@keyframes diagIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.diag-card::after{
+  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(168,224,255,.14),transparent);
+  animation:scan 2.4s ease-in-out infinite;
+}
+.diag-card:nth-child(2)::after{animation-delay:.2s}
+.diag-card:nth-child(3)::after{animation-delay:.4s}
+.diag-card:nth-child(4)::after{animation-delay:.6s}
+.diag-card:nth-child(5)::after{animation-delay:.8s}
+@keyframes scan{0%{left:-100%}60%,100%{left:100%}}
+.diag-q{font-family:var(--font-mono);font-size:clamp(18px,3vw,28px);color:rgba(184,164,232,.35);font-weight:700}
+.diag-card.secret{border-color:rgba(255,216,138,.28);background:linear-gradient(160deg,rgba(80,50,20,.4),rgba(30,15,40,.8))}
+.diag-card.secret .diag-q{color:rgba(255,216,138,.55)}
+.diag-status{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;
+  color:rgba(168,224,255,.8);margin-bottom:24px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.diag-spinner{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(168,224,255,.25);border-top-color:var(--ice);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   MODULE SCREEN
+   ============================================================ */
+.module-screen{width:100%;max-width:640px;margin:0 auto}
+.module-header{
+  display:flex;align-items:center;gap:clamp(16px,3vw,28px);
+  margin-bottom:clamp(20px,3vh,28px);text-align:left;
+}
+.module-icon-wrap{
+  flex-shrink:0;
+  width:clamp(76px,11vw,110px);height:clamp(76px,11vw,110px);
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,var(--accent-glow,rgba(168,224,255,.3)),transparent 70%);
+  border:1px solid var(--accent-border,rgba(168,224,255,.3));
+  box-shadow:inset 0 0 30px var(--accent-glow,rgba(168,224,255,.2)),0 0 40px var(--accent-glow,rgba(168,224,255,.15));
+  position:relative;
+  animation:iconFloat 4s ease-in-out infinite;
+}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.module-icon{width:60%;height:60%}
+.module-icon svg{width:100%;height:100%;filter:drop-shadow(0 0 8px var(--accent-glow,rgba(168,224,255,.4)))}
+.module-meta{min-width:0}
+.module-num{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.24em;
+  color:var(--accent,var(--ice));margin-bottom:6px;
+}
+.module-name{
+  font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;
+  color:var(--milk);line-height:1.05;margin-bottom:6px;
+}
+.module-tag{
+  font-family:var(--font-mono);font-size:clamp(10px,1.4vw,12px);
+  letter-spacing:.16em;color:rgba(200,190,240,.65);
+  text-transform:uppercase;
+}
+.module-desc{
+  font-size:clamp(15px,1.9vw,18px);line-height:1.6;
+  color:rgba(232,228,245,.82);
+  margin-bottom:clamp(24px,4vh,36px);
+  text-align:left;
+}
+.install-stage{text-align:center}
+.installed-stage{animation:screenIn .4s cubic-bezier(.22,.61,.36,1) both}
+.module-screen[data-state="idle"] .installed-stage{display:none}
+.module-screen[data-state="installed"] .install-stage{display:none}
+
+.installed-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;
+  color:var(--accent,var(--ice));
+  padding:8px 16px;border-radius:100px;
+  background:var(--accent-glow,rgba(168,224,255,.1));
+  border:1px solid var(--accent-border,rgba(168,224,255,.3));
+  margin-bottom:20px;
+  animation:badgePop .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes badgePop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.installed-badge .check{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--accent,var(--ice));
+  color:#0a0518;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;
+}
+.task-card{
+  background:linear-gradient(160deg,rgba(42,22,82,.7),rgba(20,10,40,.8));
+  border:1px solid rgba(184,164,232,.18);
+  border-radius:20px;
+  padding:clamp(20px,3.5vw,30px);
+  margin-bottom:clamp(20px,3vh,28px);
+  text-align:left;
+  box-shadow:var(--shadow);
+}
+.task-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;
+  color:var(--accent,var(--ice));margin-bottom:12px;
+}
+.task-text{
+  font-size:clamp(14px,1.8vw,17px);line-height:1.65;
+  color:rgba(245,242,255,.9);
+}
+
+/* ============================================================
+   SECRET SCREEN
+   ============================================================ */
+.secret-notify{
+  max-width:560px;margin:0 auto;text-align:center;
+}
+.secret-alert{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;
+  color:var(--gold);
+  padding:8px 18px;border-radius:100px;
+  background:rgba(255,216,138,.08);
+  border:1px solid rgba(255,216,138,.3);
+  margin-bottom:24px;
+  animation:pulseSoft 2s ease-in-out infinite;
+}
+.secret-alert .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.secret-heading{font-size:clamp(24px,3.6vw,38px);font-weight:700;margin-bottom:14px}
+.secret-sub{font-size:clamp(14px,1.9vw,17px);color:rgba(200,190,240,.78);line-height:1.6;margin-bottom:32px}
+
+.secret-screen{max-width:640px;margin:0 auto;text-align:center}
+.secret-lock-wrap{
+  width:120px;height:120px;margin:0 auto 24px;
+  border-radius:30px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(255,216,138,.3),transparent 70%);
+  border:1px solid rgba(255,216,138,.4);
+  position:relative;
+}
+.secret-lock-wrap.reveal-anim{animation:unlock 1s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes unlock{
+  0%{transform:scale(1) rotate(0);box-shadow:0 0 0 0 rgba(255,216,138,.5)}
+  30%{transform:scale(1.1) rotate(-6deg);box-shadow:0 0 40px 10px rgba(255,216,138,.6)}
+  60%{transform:scale(1.15) rotate(6deg);box-shadow:0 0 80px 20px rgba(255,216,138,.8)}
+  100%{transform:scale(1) rotate(0);box-shadow:0 0 40px 4px rgba(255,216,138,.4)}
+}
+.secret-lock-wrap svg{width:56px;height:56px}
+.secret-reveal-content{animation:fadeUp .5s ease .9s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   FINAL
+   ============================================================ */
+.final-screen{max-width:900px;margin:0 auto;text-align:center}
+.final-status{
+  font-family:var(--font-mono);font-size:clamp(11px,1.4vw,13px);
+  letter-spacing:.3em;color:var(--gold);margin-bottom:14px;
+  animation:fadeUp .5s ease both;
+}
+.final-title{
+  font-size:clamp(32px,5.5vw,64px);font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff,var(--lavender-bright));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(170,130,255,.4));
+  margin-bottom:10px;
+  animation:fadeUp .5s ease .1s both;
+}
+.final-mode{
+  font-family:var(--font-mono);font-size:clamp(12px,1.7vw,15px);
+  letter-spacing:.24em;color:var(--ice);
+  margin-bottom:20px;
+  animation:fadeUp .5s ease .2s both;
+}
+.final-desc{
+  font-size:clamp(15px,1.9vw,18px);line-height:1.6;
+  color:rgba(232,228,245,.82);
+  margin-bottom:clamp(28px,4vh,40px);
+  animation:fadeUp .5s ease .3s both;
+}
+.final-modules{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,18px);
+  max-width:720px;margin:0 auto clamp(28px,4vh,40px);
+}
+.final-module{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:modulePop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.final-module:nth-child(1){animation-delay:.4s}
+.final-module:nth-child(2){animation-delay:.5s}
+.final-module:nth-child(3){animation-delay:.6s}
+.final-module:nth-child(4){animation-delay:.7s}
+.final-module:nth-child(5){animation-delay:.8s}
+@keyframes modulePop{from{opacity:0;transform:scale(.6) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.final-module-icon{
+  width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,var(--accent-glow,rgba(168,224,255,.25)),transparent 70%);
+  border:1px solid var(--accent-border,rgba(168,224,255,.3));
+}
+.final-module-icon svg{width:58%;height:58%}
+.final-module-name{
+  font-family:var(--font-mono);font-size:clamp(9px,1.2vw,11px);
+  letter-spacing:.08em;color:rgba(200,190,240,.7);
+  text-align:center;line-height:1.3;
+}
+.final-actions{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+  animation:fadeUp .5s ease 1s both;
+}
+
+/* ============================================================
+   PERSONAL MODE
+   ============================================================ */
+.personal-screen{width:100%;max-width:640px;margin:0 auto}
+.progress-dots{display:flex;gap:8px;justify-content:center;margin-bottom:clamp(20px,3vh,28px)}
+.progress-dots .dot{width:32px;height:4px;border-radius:4px;background:rgba(184,164,232,.18);transition:all .3s ease}
+.progress-dots .dot.done{background:var(--lavender)}
+.progress-dots .dot.active{background:linear-gradient(90deg,var(--lavender),var(--gold));box-shadow:0 0 10px rgba(255,216,138,.5)}
+
+.module-card{
+  background:linear-gradient(160deg,rgba(42,22,82,.7),rgba(20,10,40,.82));
+  border:1px solid rgba(184,164,232,.16);
+  border-radius:24px;
+  padding:clamp(22px,4vw,36px);
+  text-align:center;
+  box-shadow:var(--shadow);
+  margin-bottom:clamp(20px,3vh,28px);
+}
+.module-card .module-icon-wrap{margin:0 auto 20px}
+.module-card .module-num{text-align:center}
+.module-card .module-name{text-align:center;margin-bottom:8px}
+.module-card .module-tag{text-align:center;margin-bottom:18px;display:block}
+.module-card .module-desc{text-align:center;margin-bottom:24px}
+
+.task-options{display:flex;flex-direction:column;gap:10px;text-align:left}
+.task-option{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;border-radius:14px;
+  background:rgba(20,10,40,.5);
+  border:1px solid rgba(184,164,232,.12);
+  cursor:pointer;transition:all .2s ease;
+}
+.task-option:hover{border-color:rgba(184,164,232,.3);background:rgba(30,16,60,.6)}
+.task-option.selected{border-color:var(--accent,var(--ice));background:var(--accent-glow,rgba(168,224,255,.08));box-shadow:0 0 0 1px var(--accent,var(--ice)) inset}
+.task-option input{position:absolute;opacity:0;pointer-events:none}
+.task-option .radio{
+  flex-shrink:0;width:20px;height:20px;border-radius:50%;
+  border:2px solid rgba(184,164,232,.35);
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;transition:all .2s ease;
+}
+.task-option.selected .radio{border-color:var(--accent,var(--ice))}
+.task-option.selected .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent,var(--ice))}
+.option-text{font-size:clamp(14px,1.7vw,16px);line-height:1.5;color:rgba(245,242,255,.9)}
+
+.personal-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.personal-actions .btn{flex:0 1 auto}
+
+/* personal final */
+.personal-final{max-width:900px;margin:0 auto;text-align:center}
+.card-preview-wrap{
+  max-width:300px;margin:0 auto clamp(24px,4vh,36px);
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(184,164,232,.2);
+  animation:screenIn .5s ease both;
+}
+.card-preview-wrap img{display:block;width:100%;height:auto}
+.empty-note{
+  padding:20px;border-radius:16px;
+  background:rgba(20,10,40,.5);border:1px solid rgba(184,164,232,.14);
+  color:rgba(200,190,240,.8);font-size:15px;line-height:1.6;
+  margin-bottom:24px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:640px){
+  .topbar{padding:10px 14px}
+  .brand{font-size:9px;letter-spacing:.18em}
+  .stage-bar{width:80px}
+  .stage-label{font-size:9px}
+  .diag-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .final-modules{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .module-header{flex-direction:column;text-align:center}
+  .module-meta{text-align:center}
+  .module-desc{text-align:center}
+  .btn{width:100%;max-width:320px}
+  .personal-actions{flex-direction:column}
+  .personal-actions .btn{width:100%;max-width:340px}
+  .bottom-nav{padding:10px 14px}
+  .nav-btn{font-size:10px;padding:6px 10px}
+}
+@media (max-height:700px){
+  #screen-container{padding-top:54px;padding-bottom:26px}
+  .cover-title{font-size:clamp(32px,6vw,64px)}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+  .ornament{animation:none!important}
+  .diag-card::after{animation:none!important;display:none}
+}
+
+/* utility */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="bg-glow"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="ornaments" aria-hidden="true">
+  <div class="ornament orn-1">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M20 4v32M4 20h32M8.5 8.5l23 23M31.5 8.5l-23 23" stroke="#d8c8ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
+  </div>
+  <div class="ornament orn-2">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M20 3l4 12 13 1-10 8 3 13-10-7-10 7 3-13-10-8 13-1z" fill="#ffe9b8"/></svg>
+  </div>
+  <div class="ornament orn-3">
+    <svg viewBox="0 0 60 60" fill="none"><rect x="14" y="22" width="32" height="28" rx="4" fill="#b8a4e8" opacity=".7"/><rect x="12" y="18" width="36" height="8" rx="3" fill="#d8c8ff"/><path d="M30 18c0-6-8-10-8-4s8 4 8 4zm0 0c0-6 8-10 8-4s-8 4-8 4z" fill="#ffe9b8"/></svg>
+  </div>
+  <div class="ornament orn-4">
+    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#a8e0ff" stroke-width="1.6"/><path d="M20 10v20M10 20h20" stroke="#a8e0ff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+  </div>
+  <div class="ornament orn-5">
+    <svg viewBox="0 0 30 30" fill="none"><path d="M15 2l2.5 8L26 12l-7 5 2 9-6-4.5L9 26l2-9-7-5 8.5-2z" fill="#ffe9b8"/></svg>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const CONFIG = {
+  PRODUCT_NAME: 'INDIVIDUALITY OS 27',
+  PRODUCT_SUBTITLE: 'HOLIDAY EDITION',
+  LANDING_URL: '',           // ← вставить ссылку на GitHub Pages
+  ENABLE_SOUND: false,
+  ENABLE_WALLPAPER_EXPORT: false
+};
+
+const FONT_DISPLAY = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const FONT_MONO = 'ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace';
+
+/* ============================================================
+   MODULES DATA
+   ============================================================ */
+const MODULES = [
+  {
+    id:'recharge', num:'01', name:'Recharge+',
+    tag:'ENERGY RESTORE', tagRu:'Восстановление ресурсов',
+    desc:'Помогает восстановить энергию и возвращает системе ресурс для приятных вещей.',
+    installedLine:'RECHARGE+ INSTALLED',
+    task:'Выделить один свободный отрезок на 30–60 минут без обязательных дел. Наполнить его тем, что действительно восстанавливает именно вас: сон, прогулка, чтение, игра, тишина, ванна или просто ничегонеделание. Выберите один вариант — не нужно выполнять всё.',
+    variants:[
+      'Выделить 30–60 минут на спокойное занятие без обязательств.',
+      'Устроить себе утро или вечер без плотного расписания.',
+      'Выбрать занятие, после которого обычно становится легче и спокойнее.'
+    ],
+    accent:'#a8e0ff',
+    accentGlow:'rgba(168,224,255,.28)',
+    accentBorder:'rgba(168,224,255,.34)',
+    icon:'<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="g-rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8e0ff"/><stop offset="1" stop-color="#6b9eff"/></linearGradient></defs><rect x="10" y="22" width="52" height="36" rx="8" stroke="url(#g-rg)" stroke-width="3"/><rect x="62" y="32" width="8" height="16" rx="3" fill="url(#g-rg)"/><path d="M38 28 L28 42 L36 42 L32 52 L44 38 L36 38 Z" fill="url(#g-rg)"/></svg>'
+  },
+  {
+    id:'context', num:'02', name:'Context Switch',
+    tag:'NEW CONTEXT', tagRu:'Смена привычного сценария',
+    desc:'Помогает переключиться и посмотреть на привычный мир немного под другим углом.',
+    installedLine:'CONTEXT SWITCH INSTALLED',
+    task:'Попробовать одну непривычную вещь вне рабочего контекста. Например, пройти новым маршрутом, посмотреть фильм в непривычном жанре, приготовить новое блюдо, посетить новое место или попробовать занятие, до которого давно не доходили руки.',
+    variants:[
+      'Попробовать новый маршрут или посетить новое место.',
+      'Посмотреть или послушать что-то в непривычном жанре.',
+      'Попробовать новое блюдо, игру, хобби или занятие.'
+    ],
+    accent:'#d8c8ff',
+    accentGlow:'rgba(216,200,255,.28)',
+    accentBorder:'rgba(216,200,255,.34)',
+    icon:'<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="g-cx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c8ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient><radialGradient id="g-cx-in" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient></defs><rect x="18" y="14" width="44" height="52" rx="22" stroke="url(#g-cx)" stroke-width="3"/><ellipse cx="40" cy="40" rx="14" ry="20" fill="url(#g-cx-in)"/><circle cx="40" cy="40" r="4" fill="#fff"/></svg>'
+  },
+  {
+    id:'joy', num:'03', name:'Random Joy',
+    tag:'JOY GENERATOR', tagRu:'Генератор маленьких радостей',
+    desc:'Напоминает, что приятные события не обязательно должны быть большими, дорогими или заранее запланированными.',
+    installedLine:'RANDOM JOY INSTALLED',
+    task:'Составить список из трёх небольших удовольствий, которые хочется устроить себе на праздниках. Это может быть любимая еда, игровая сессия, прогулка, кино, книга, встреча или спокойный вечер. Выберите одну радость и устройте её себе. Большой бюджет не требуется.',
+    variants:[
+      'Составить список из трёх маленьких радостей.',
+      'Устроить себе одну приятную вещь без повода.',
+      'Встретиться или созвониться с человеком, общение с которым радует.'
+    ],
+    accent:'#ffe9b8',
+    accentGlow:'rgba(255,233,184,.3)',
+    accentBorder:'rgba(255,233,184,.4)',
+    icon:'<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="g-joy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffb866"/></linearGradient></defs><path d="M40 12 L46.5 32 L66 32 L50.5 44 L56.5 62 L40 51 L23.5 62 L29.5 44 L14 32 L33.5 32 Z" fill="url(#g-joy)"/><circle cx="40" cy="42" r="2.5" fill="#fff"/></svg>'
+  },
+  {
+    id:'offline', num:'04', name:'Offline Mode',
+    tag:'NOTIFICATION PAUSE', tagRu:'Пауза от уведомлений',
+    desc:'Помогает на время убрать лишний информационный шум и переключиться на то, что происходит вокруг.',
+    installedLine:'OFFLINE MODE INSTALLED',
+    task:'Выбрать один удобный промежуток праздников, когда можно не проверять рабочие чаты и почту. Если у вас есть дежурство или обязательства оставаться на связи, настройте паузу только в тех пределах, которые вам подходят.',
+    variants:[
+      'Выделить удобный промежуток без рабочих чатов.',
+      'Отключить необязательные уведомления на время отдыха.',
+      'Устроить короткую паузу от ленты и новостей.'
+    ],
+    accent:'#c8b8ff',
+    accentGlow:'rgba(200,184,255,.28)',
+    accentBorder:'rgba(200,184,255,.34)',
+    icon:'<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="g-of" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c8ff"/><stop offset="1" stop-color="#7a6bdc"/></linearGradient></defs><path d="M52 16 A26 26 0 1 0 52 64 A20 20 0 0 1 52 16 Z" fill="url(#g-of)"/><circle cx="30" cy="28" r="1.5" fill="#fff" opacity="0.8"/><circle cx="24" cy="42" r="1" fill="#fff" opacity="0.6"/><circle cx="34" cy="52" r="1.5" fill="#fff" opacity="0.7"/></svg>'
+  },
+  {
+    id:'autosave', num:'05', name:'AUTO-SAVE',
+    tag:'SAVE GOOD MOMENTS', tagRu:'Сохранение хорошего',
+    desc:'Помогает замечать и сохранять моменты, к которым захочется возвращаться.',
+    installedLine:'AUTO-SAVE INSTALLED',
+    task:'За праздники сохранить хотя бы один момент, который захочется вспомнить. Сделать фотографию, записать короткую заметку, сохранить сообщение или просто мысленно отметить этот момент.',
+    variants:[
+      'Сделать фотографию приятного момента.',
+      'Сохранить короткую заметку или фразу.',
+      'Просто отметить момент для себя, без телефона и записей.'
+    ],
+    accent:'#ffd88a',
+    accentGlow:'rgba(255,216,138,.3)',
+    accentBorder:'rgba(255,216,138,.4)',
+    icon:'<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="g-sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset="0.5" stop-color="#ffd88a"/><stop offset="1" stop-color="#ff9ec4"/></linearGradient></defs><circle cx="40" cy="40" r="22" stroke="url(#g-sv)" stroke-width="2.5" opacity="0.55"/><path d="M40 20 L44 34 L58 34 L47 43 L51 57 L40 48 L29 57 L33 43 L22 34 L36 34 Z" fill="url(#g-sv)"/><circle cx="40" cy="40" r="2" fill="#fff"/></svg>'
+  }
+];
+
+/* ============================================================
+   MODE DETECTION
+   ============================================================ */
+function detectMode(){
+  const params = new URLSearchParams(window.location.search);
+  const m = params.get('mode');
+  if (m === 'presenter') return 'presenter';
+  if (m === 'personal') return 'personal';
+  return window.location.protocol === 'file:' ? 'presenter' : 'personal';
+}
+const MODE = detectMode();
+
+/* ============================================================
+   SNOW CANVAS
+   ============================================================ */
+function initSnow(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, particles = [];
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = W < 600 ? 32 : 80;
+    particles = Array.from({length: count}, makeP);
+  }
+  function makeP(){
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.6,
+      vy: Math.random() * 0.45 + 0.18,
+      vx: (Math.random() - 0.5) * 0.18,
+      a: Math.random() * 0.55 + 0.18,
+      ph: Math.random() * Math.PI * 2
+    };
+  }
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particles){
+      p.y += p.vy;
+      p.ph += 0.012;
+      p.x += p.vx + Math.sin(p.ph) * 0.18;
+      if (p.y > H + 6){ p.y = -6; p.x = Math.random() * W; }
+      if (p.x < -6) p.x = W + 6;
+      if (p.x > W + 6) p.x = -6;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(225,215,255,' + p.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+  tick();
+}
+
+/* ============================================================
+   APP ROOT
+   ============================================================ */
+const app = document.getElementById('app');
+
+/* ============================================================
+   PRESENTER MODE
+   ============================================================ */
+const presenterState = {
+  screenIndex: 0,
+  installed: new Set(),     // module indices 0..3
+  secretInstalled: false,
+  secretRevealed: false,
+  busy: false
+};
+
+const PRESENTER_SCREENS = [
+  { id:'cover', stage:1, render: renderCover },
+  { id:'diagnostics', stage:2, render: renderDiagnostics },
+  { id:'module-0', stage:3, render: () => renderModule(0) },
+  { id:'module-1', stage:4, render: () => renderModule(1) },
+  { id:'module-2', stage:5, render: () => renderModule(2) },
+  { id:'module-3', stage:6, render: () => renderModule(3) },
+  { id:'secret-notify', stage:7, render: renderSecretNotify },
+  { id:'secret', stage:7, render: renderSecret },
+  { id:'final-assembly', stage:8, render: renderFinalAssembly },
+  { id:'final', stage:8, render: renderFinal }
+];
+
+function renderPresenterTopbar(){
+  return `
+    <div class="topbar">
+      <div class="brand">${CONFIG.PRODUCT_NAME}</div>
+      <div class="stage-progress">
+        <div class="stage-bar"><div class="stage-fill" id="stage-fill"></div></div>
+        <span class="stage-label" id="stage-label">01 / 08</span>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" data-action="back-to-workshop" title="Вернуться в Новогоднюю мастерскую" aria-label="Вернуться в Новогоднюю мастерскую">←</button>
+        <button class="icon-btn" data-action="fullscreen" title="Полный экран (F)" aria-label="Полный экран">⛶</button>
+        <button class="icon-btn" data-action="restart" title="Начать сначала (R)" aria-label="Начать сначала">↻</button>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-btn" data-action="prev" id="btn-prev">← Назад</button>
+      <span></span>
+    </div>
+  `;
+}
+
+function updatePresenterChrome(){
+  const screen = PRESENTER_SCREENS[presenterState.screenIndex];
+  const total = 8;
+  const pct = (screen.stage / total) * 100;
+  const fill = document.getElementById('stage-fill');
+  const label = document.getElementById('stage-label');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = String(screen.stage).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+  const prevBtn = document.getElementById('btn-prev');
+  if (prevBtn) prevBtn.disabled = presenterState.screenIndex === 0;
+}
+
+function mountPresenter(){
+  app.innerHTML = renderPresenterTopbar() + '<div id="screen-container"></div>';
+  initSnow();
+  renderPresenterScreen();
+}
+
+function renderPresenterScreen(){
+  const screen = PRESENTER_SCREENS[presenterState.screenIndex];
+  const container = document.getElementById('screen-container');
+  container.innerHTML = '';
+  container.scrollTop = 0;
+  const node = screen.render();
+  if (typeof node === 'string') container.innerHTML = node;
+  else container.appendChild(node);
+  updatePresenterChrome();
+  // hook primary button for keyboard
+  const primary = container.querySelector('[data-primary]');
+  if (primary) primary.setAttribute('data-kb-primary', '1');
+}
+
+function nextPresenterScreen(){
+  if (presenterState.busy) return;
+  if (presenterState.screenIndex < PRESENTER_SCREENS.length - 1){
+    presenterState.screenIndex++;
+    renderPresenterScreen();
+  }
+}
+function prevPresenterScreen(){
+  if (presenterState.busy) return;
+  if (presenterState.screenIndex > 0){
+    presenterState.screenIndex--;
+    renderPresenterScreen();
+  }
+}
+function restartPresenter(){
+  if (!confirm('Начать сценарий сначала?')) return;
+  presenterState.screenIndex = 0;
+  presenterState.installed.clear();
+  presenterState.secretInstalled = false;
+  presenterState.secretRevealed = false;
+  presenterState.busy = false;
+  renderPresenterScreen();
+}
+
+/* ---------- Screens ---------- */
+
+function renderCover(){
+  return `
+    <div class="screen">
+      <div class="cover-badge"><span class="dot"></span>AVAILABLE UPDATE</div>
+      <h1 class="cover-title">${CONFIG.PRODUCT_NAME}</h1>
+      <div class="cover-subtitle">${CONFIG.PRODUCT_SUBTITLE}</div>
+      <p class="cover-desc">Новая версия готова к установке.</p>
+      <div class="cover-cta">
+        <button class="btn btn-primary" data-action="next" data-primary>Начать обновление</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDiagnostics(){
+  const cards = [0,1,2,3].map(() => `
+    <div class="diag-card"><span class="diag-q">?</span></div>
+  `).join('');
+  return `
+    <div class="screen diag-screen">
+      <div class="diag-title">SYSTEM SCAN</div>
+      <h2 class="diag-heading">Проверяем доступные обновления…</h2>
+      <p class="diag-sub">Найдены 4 основных модуля и 1 скрытая функция.</p>
+      <div class="diag-cards">
+        ${cards}
+        <div class="diag-card secret"><span class="diag-q">🔒</span></div>
+      </div>
+      <div class="diag-status"><span class="diag-spinner"></span>Сканирование завершено</div>
+      <button class="btn btn-primary" data-action="next" data-primary>Продолжить</button>
+    </div>
+  `;
+}
+
+function renderModule(index){
+  const mod = MODULES[index];
+  const installed = presenterState.installed.has(index);
+  const styleVars = `--accent:${mod.accent};--accent-glow:${mod.accentGlow};--accent-border:${mod.accentBorder}`;
+  return `
+    <div class="module-screen" data-state="${installed ? 'installed' : 'idle'}" data-module-index="${index}">
+      <div class="module-header">
+        <div class="module-icon-wrap" style="${styleVars}">
+          <div class="module-icon">${mod.icon}</div>
+        </div>
+        <div class="module-meta">
+          <div class="module-num" style="color:${mod.accent}">MODULE ${mod.num}</div>
+          <h2 class="module-name">${mod.name}</h2>
+          <div class="module-tag">${mod.tag} / ${mod.tagRu}</div>
+        </div>
+      </div>
+      <p class="module-desc">${mod.desc}</p>
+      <div class="install-stage">
+        <button class="btn btn-primary btn-install" data-action="install" data-module-index="${index}" data-primary>
+          <span class="btn-label">Установить ${mod.name}</span>
+          <span class="progress-bar"></span>
+        </button>
+      </div>
+      <div class="installed-stage">
+        <div class="installed-badge" style="--accent:${mod.accent};--accent-glow:${mod.accentGlow};--accent-border:${mod.accentBorder}">
+          <span class="check">✓</span>
+          <span>${mod.installedLine}</span>
+        </div>
+        <div class="task-card" style="--accent:${mod.accent}">
+          <div class="task-label">НОВОЕ ЗАДАНИЕ СИСТЕМЫ</div>
+          <p class="task-text">${mod.task}</p>
+        </div>
+        <button class="btn btn-primary" data-action="next" data-primary>Следующий модуль →</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSecretNotify(){
+  return `
+    <div class="screen secret-notify">
+      <div class="secret-alert"><span class="dot"></span>SYSTEM SCAN COMPLETE</div>
+      <h2 class="secret-heading">Обнаружена неизвестная функция</h2>
+      <p class="secret-sub">Найден скрытый модуль. Требуется дополнительная проверка.</p>
+      <button class="btn btn-primary" data-action="next" data-primary>Проверить систему</button>
+    </div>
+  `;
+}
+
+function renderSecret(){
+  const mod = MODULES[4];
+  const installed = presenterState.secretInstalled;
+  const styleVars = `--accent:${mod.accent};--accent-glow:${mod.accentGlow};--accent-border:${mod.accentBorder}`;
+  if (!presenterState.secretRevealed){
+    // start reveal animation
+    setTimeout(() => {
+      const lock = document.querySelector('.secret-lock-wrap');
+      if (lock) lock.classList.add('reveal-anim');
+      setTimeout(() => { presenterState.secretRevealed = true; }, 1000);
+    }, 100);
+  }
+  return `
+    <div class="module-screen secret-screen" data-state="${installed ? 'installed' : 'idle'}" data-module-index="4">
+      <div class="secret-lock-wrap" style="${styleVars}">
+        ${mod.icon}
+      </div>
+      <div class="secret-reveal-content">
+        <div class="module-num" style="color:${mod.accent};text-align:center;margin-bottom:6px">SECRET MODULE ${mod.num}</div>
+        <h2 class="module-name" style="text-align:center">${mod.name}</h2>
+        <div class="module-tag" style="text-align:center;display:block;margin-bottom:16px">${mod.tag} / ${mod.tagRu}</div>
+        <p class="module-desc" style="text-align:center">${mod.desc}</p>
+        <div class="install-stage">
+          <button class="btn btn-primary btn-install" data-action="install" data-module-index="4" data-primary>
+            <span class="btn-label">Установить AUTO-SAVE</span>
+            <span class="progress-bar"></span>
+          </button>
+        </div>
+        <div class="installed-stage">
+          <div class="installed-badge" style="${styleVars}">
+            <span class="check">✓</span>
+            <span>${mod.installedLine}</span>
+          </div>
+          <div class="task-card" style="--accent:${mod.accent}">
+            <div class="task-label">НОВОЕ ЗАДАНИЕ СИСТЕМЫ</div>
+            <p class="task-text">${mod.task}</p>
+          </div>
+          <button class="btn btn-primary" data-action="next" data-primary>К финальной сборке →</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFinalAssembly(){
+  return `
+    <div class="screen final-screen">
+      <div class="final-status">SYSTEM READY</div>
+      <h1 class="final-title">${CONFIG.PRODUCT_NAME}</h1>
+      <div class="final-mode">HOLIDAY MODE: ACTIVATED</div>
+      <p class="final-desc">Все функции готовы к использованию.<br>Соберём ваш Holiday Setup.</p>
+      <div class="final-actions">
+        <button class="btn btn-primary" data-action="next" data-primary>Сформировать Holiday Setup</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderFinal(){
+  const all = MODULES.map(m => `
+    <div class="final-module" style="--accent:${m.accent};--accent-glow:${m.accentGlow};--accent-border:${m.accentBorder}">
+      <div class="final-module-icon">${m.icon}</div>
+      <div class="final-module-name">${m.name}</div>
+    </div>
+  `).join('');
+  const linkBtn = CONFIG.LANDING_URL
+    ? `<button class="btn btn-ghost" data-action="show-link">Показать ссылку на персональную версию</button>`
+    : '';
+  return `
+    <div class="screen final-screen">
+      <div class="final-status">UPDATE COMPLETE</div>
+      <h1 class="final-title">${CONFIG.PRODUCT_NAME}</h1>
+      <div class="final-mode">HOLIDAY MODE: ACTIVATED</div>
+      <p class="final-desc">Все функции готовы к использованию.<br>Your holidays. Your rules. Your next version.</p>
+      <div class="final-modules">${all}</div>
+      <div class="final-actions">
+        <button class="btn btn-primary" data-action="download-presenter-card">Скачать общую карточку PNG</button>
+        ${linkBtn}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Install animation ---------- */
+
+function handleInstall(btn){
+  if (presenterState.busy) return;
+  const idx = parseInt(btn.dataset.moduleIndex, 10);
+  if (isNaN(idx)) return;
+  const screen = btn.closest('.module-screen');
+  if (!screen) return;
+  if (screen.dataset.state === 'installed') return;
+
+  presenterState.busy = true;
+  btn.classList.add('loading');
+  const bar = btn.querySelector('.progress-bar');
+  if (bar){
+    bar.style.transition = 'width 1.2s cubic-bezier(.22,.61,.36,1)';
+    requestAnimationFrame(() => { bar.style.width = '100%'; });
+  }
+  setTimeout(() => {
+    if (idx === 4) presenterState.secretInstalled = true;
+    else presenterState.installed.add(idx);
+    screen.dataset.state = 'installed';
+    // re-bind primary
+    const prim = screen.querySelector('[data-primary]');
+    if (prim) prim.setAttribute('data-kb-primary', '1');
+    presenterState.busy = false;
+  }, 1300);
+}
+
+/* ---------- Keyboard ---------- */
+
+function handleKeydown(e){
+  if (MODE !== 'presenter') return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === ' ' || k === 'Enter'){
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const prim = document.querySelector('[data-kb-primary]');
+    if (prim){ e.preventDefault(); prim.click(); }
+  } else if (k === 'ArrowLeft'){
+    prevPresenterScreen();
+  } else if (k === 'f' || k === 'F'){
+    toggleFullscreen();
+  } else if (k === 'r' || k === 'R'){
+    restartPresenter();
+  }
+}
+function toggleFullscreen(){
+  if (!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(()=>{});
+  } else {
+    document.exitFullscreen?.().catch(()=>{});
+  }
+}
+
+/* ============================================================
+   PERSONAL MODE
+   ============================================================ */
+const LS_KEY = 'individuality-os-27-personal';
+const personalState = {
+  step: -1,             // -1 intro, 0..4 modules, 5 final
+  selections: {},       // moduleId -> {variant: i} | null (skipped)
+  cardCanvas: null
+};
+
+function loadPersonalState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data && typeof data === 'object'){
+      if (data.selections) personalState.selections = data.selections;
+      if (typeof data.step === 'number' && data.step >= -1 && data.step <= 5){
+        personalState.step = data.step;
+      }
+    }
+  }catch(e){ /* ignore */ }
+}
+function savePersonalState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      selections: personalState.selections,
+      step: personalState.step
+    }));
+  }catch(e){ /* ignore */ }
+}
+
+function mountPersonal(){
+  loadPersonalState();
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="brand">${CONFIG.PRODUCT_NAME}</div>
+      <div class="stage-progress"></div>
+      <div class="topbar-right"><button class="icon-btn" data-action="back-to-workshop" title="Вернуться в Новогоднюю мастерскую" aria-label="Вернуться в Новогоднюю мастерскую">←</button></div>
+    </div>
+    <div id="screen-container"></div>
+  `;
+  initSnow();
+  renderPersonal();
+}
+
+function renderPersonal(){
+  const container = document.getElementById('screen-container');
+  container.innerHTML = '';
+  container.scrollTop = 0;
+  if (personalState.step === -1) container.innerHTML = personalIntroHTML();
+  else if (personalState.step >= 0 && personalState.step <= 4) container.innerHTML = personalModuleHTML(personalState.step);
+  else container.innerHTML = personalFinalHTML();
+  bindPersonalEvents();
+}
+
+function personalIntroHTML(){
+  return `
+    <div class="screen personal-screen">
+      <div class="cover-badge"><span class="dot"></span>HOLIDAY EDITION</div>
+      <h1 class="cover-title">${CONFIG.PRODUCT_NAME}</h1>
+      <div class="cover-subtitle">${CONFIG.PRODUCT_SUBTITLE}</div>
+      <p class="cover-desc">Небольшое праздничное обновление персональной операционной системы. Пять необязательных идей для каникул — выберите то, что подходит именно вам.</p>
+      <div class="cover-cta">
+        <button class="btn btn-primary" data-action="personal-start">Настроить свою PERSONAL OS</button>
+      </div>
+    </div>
+  `;
+}
+
+function progressDotsHTML(active){
+  let html = '<div class="progress-dots">';
+  for (let i = 0; i < 5; i++){
+    let cls = 'dot';
+    if (i < active) cls += ' done';
+    if (i === active) cls += ' active';
+    html += '<span class="' + cls + '"></span>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function personalModuleHTML(index){
+  const mod = MODULES[index];
+  const saved = personalState.selections[mod.id];
+  const selectedVariant = (saved && typeof saved.variant === 'number') ? saved.variant : 0;
+  const styleVars = `--accent:${mod.accent};--accent-glow:${mod.accentGlow};--accent-border:${mod.accentBorder}`;
+  const options = mod.variants.map((v, i) => `
+    <label class="task-option ${i === selectedVariant ? 'selected' : ''}">
+      <input type="radio" name="task-variant" value="${i}" ${i === selectedVariant ? 'checked' : ''}>
+      <span class="radio"></span>
+      <span class="option-text">${v}</span>
+    </label>
+  `).join('');
+  return `
+    <div class="screen personal-screen">
+      ${progressDotsHTML(index)}
+      <div class="module-card" style="${styleVars}">
+        <div class="module-icon-wrap">
+          <div class="module-icon">${mod.icon}</div>
+        </div>
+        <div class="module-num" style="color:${mod.accent}">MODULE ${mod.num}</div>
+        <h2 class="module-name">${mod.name}</h2>
+        <span class="module-tag">${mod.tag} / ${mod.tagRu}</span>
+        <p class="module-desc">${mod.desc}</p>
+        <div class="task-options">${options}</div>
+      </div>
+      <div class="personal-actions">
+        <button class="btn btn-ghost" data-action="personal-prev">← Назад</button>
+        <button class="btn btn-ghost" data-action="personal-skip">Пропустить</button>
+        <button class="btn btn-primary" data-action="personal-add">Добавить в мой Holiday Setup</button>
+      </div>
+    </div>
+  `;
+}
+
+function personalFinalHTML(){
+  const selected = MODULES.filter(m => personalState.selections[m.id] && typeof personalState.selections[m.id].variant === 'number');
+  const emptyNote = selected.length === 0
+    ? `<div class="empty-note">Вы не выбрали ни одного модуля — это тоже нормальный сценарий. Отдыхайте так, как хочется именно вам.</div>`
+    : '';
+  return `
+    <div class="screen personal-final">
+      <div class="cover-badge"><span class="dot"></span>UPDATE COMPLETE</div>
+      <h1 class="final-title">MY HOLIDAY SETUP</h1>
+      <div class="final-mode">${selected.length > 0 ? 'HOLIDAY MODE: ACTIVATED' : 'FREE MODE: ON'}</div>
+      ${emptyNote}
+      <div class="card-preview-wrap" id="card-preview"></div>
+      <div class="personal-actions">
+        <button class="btn btn-primary" data-action="personal-download">Скачать PNG</button>
+        <button class="btn btn-ghost" data-action="personal-edit">Изменить настройки</button>
+        <button class="btn btn-ghost" data-action="personal-restart">Начать заново</button>
+      </div>
+    </div>
+  `;
+}
+
+function bindPersonalEvents(){
+  const container = document.getElementById('screen-container');
+  if (!container) return;
+  container.querySelectorAll('input[name="task-variant"]').forEach(input => {
+    input.addEventListener('change', () => {
+      container.querySelectorAll('.task-option').forEach(el => el.classList.remove('selected'));
+      const opt = input.closest('.task-option');
+      if (opt) opt.classList.add('selected');
+    });
+  });
+  // generate card preview if on final screen
+  if (personalState.step === 5){
+    const preview = document.getElementById('card-preview');
+    if (preview){
+      const canvas = buildCardCanvas(personalCardEntries(), {personal:true});
+      personalState.cardCanvas = canvas;
+      const img = document.createElement('img');
+      img.src = canvas.toDataURL('image/png');
+      img.alt = 'MY HOLIDAY SETUP';
+      preview.innerHTML = '';
+      preview.appendChild(img);
+    }
+  }
+}
+
+function personalStart(){
+  personalState.step = 0;
+  savePersonalState();
+  renderPersonal();
+}
+function personalAdd(){
+  const index = personalState.step;
+  if (index < 0 || index > 4) return;
+  const mod = MODULES[index];
+  const checked = document.querySelector('input[name="task-variant"]:checked');
+  const variant = checked ? parseInt(checked.value, 10) : 0;
+  personalState.selections[mod.id] = { variant };
+  goPersonalNext();
+}
+function personalSkip(){
+  const index = personalState.step;
+  if (index < 0 || index > 4) return;
+  const mod = MODULES[index];
+  personalState.selections[mod.id] = null;
+  goPersonalNext();
+}
+function goPersonalNext(){
+  if (personalState.step < 4) personalState.step++;
+  else personalState.step = 5;
+  savePersonalState();
+  renderPersonal();
+}
+function personalPrev(){
+  if (personalState.step > 0) personalState.step--;
+  else personalState.step = -1;
+  savePersonalState();
+  renderPersonal();
+}
+function personalRestart(){
+  if (!confirm('Начать заново? Текущие настройки будут сброшены.')) return;
+  personalState.selections = {};
+  personalState.step = -1;
+  personalState.cardCanvas = null;
+  savePersonalState();
+  renderPersonal();
+}
+function personalEdit(){
+  personalState.step = 0;
+  savePersonalState();
+  renderPersonal();
+}
+
+function personalCardEntries(){
+  const entries = [];
+  for (const mod of MODULES){
+    const sel = personalState.selections[mod.id];
+    if (sel && typeof sel.variant === 'number'){
+      entries.push({ moduleId: mod.id, taskText: mod.variants[sel.variant] });
+    }
+  }
+  return entries;
+}
+
+/* ============================================================
+   CANVAS CARD GENERATION
+   ============================================================ */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function roundRect(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function drawSpacedText(ctx, text, cx, y, size, spacing, color, weight){
+  ctx.save();
+  ctx.font = (weight || 500) + ' ' + size + 'px ' + FONT_MONO;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  let total = 0;
+  for (let i = 0; i < text.length; i++) total += ctx.measureText(text[i]).width + spacing;
+  total -= spacing;
+  let x = cx - total / 2;
+  for (let i = 0; i < text.length; i++){
+    ctx.fillText(text[i], x, y);
+    x += ctx.measureText(text[i]).width + spacing;
+  }
+  ctx.restore();
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+  const words = text.split(' ');
+  let line = '';
+  let lines = 0;
+  for (let i = 0; i < words.length; i++){
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxWidth && line){
+      ctx.fillText(line, x, y);
+      line = words[i];
+      y += lineHeight;
+      lines++;
+      if (maxLines && lines >= maxLines - 1){
+        // last line — truncate with ellipsis
+        let last = line;
+        while (ctx.measureText(last + '…').width > maxWidth && last.length > 0){
+          last = last.slice(0, -1);
+        }
+        ctx.fillText(last + (last !== line ? '…' : ''), x, y);
+        return y;
+      }
+    } else {
+      line = test;
+    }
+  }
+  if (line) ctx.fillText(line, x, y);
+  return y;
+}
+function drawModuleIcon(ctx, id, x, y, size, accent){
+  // rounded square background
+  const g = ctx.createRadialGradient(x + size/2, y + size/2, 0, x + size/2, y + size/2, size/2);
+  g.addColorStop(0, hexToRgba(accent, 0.35));
+  g.addColorStop(1, hexToRgba(accent, 0));
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, size, size);
+  roundRect(ctx, x, y, size, size, size * 0.28);
+  ctx.strokeStyle = hexToRgba(accent, 0.55);
+  ctx.lineWidth = Math.max(2, size * 0.03);
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(x + size/2, y + size/2);
+  const s = size * 0.5;
+  ctx.strokeStyle = accent;
+  ctx.fillStyle = accent;
+  ctx.lineWidth = Math.max(2, size * 0.05);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (id === 'recharge'){
+    // battery
+    const bw = s * 0.9, bh = s * 0.6;
+    roundRect(ctx, -bw/2, -bh/2, bw, bh, s*0.1);
+    ctx.stroke();
+    ctx.fillRect(bw/2 + s*0.02, -bh*0.2, s*0.08, bh*0.4);
+    // bolt
+    ctx.beginPath();
+    ctx.moveTo(-s*0.08, -bh*0.4);
+    ctx.lineTo(-s*0.22, s*0.02);
+    ctx.lineTo(-s*0.04, s*0.02);
+    ctx.lineTo(-s*0.14, bh*0.4);
+    ctx.lineTo(s*0.18, -s*0.06);
+    ctx.lineTo(0, -s*0.06);
+    ctx.closePath();
+    ctx.fill();
+  } else if (id === 'context'){
+    // portal
+    ctx.beginPath();
+    ctx.moveTo(-s*0.35, s*0.55);
+    ctx.lineTo(-s*0.35, -s*0.15);
+    ctx.quadraticCurveTo(-s*0.35, -s*0.6, 0, -s*0.6);
+    ctx.quadraticCurveTo(s*0.35, -s*0.6, s*0.35, -s*0.15);
+    ctx.lineTo(s*0.35, s*0.55);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.14, 0, Math.PI*2);
+    ctx.fill();
+  } else if (id === 'joy'){
+    // star
+    const spikes = 5, outer = s*0.55, inner = s*0.24;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++){
+      const r = i % 2 === 0 ? outer : inner;
+      const a = -Math.PI/2 + (i * Math.PI) / spikes;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  } else if (id === 'offline'){
+    // moon
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(s*0.25, -s*0.1, s*0.42, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  } else if (id === 'autosave'){
+    // ring + star
+    ctx.beginPath();
+    ctx.arc(0, 0, s*0.55, 0, Math.PI*2);
+    ctx.stroke();
+    const spikes = 5, outer = s*0.32, inner = s*0.13;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++){
+      const r = i % 2 === 0 ? outer : inner;
+      const a = -Math.PI/2 + (i * Math.PI) / spikes;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function hexToRgba(hex, a){
+  const h = hex.replace('#', '');
+  const r = parseInt(h.substring(0,2),16);
+  const g = parseInt(h.substring(2,4),16);
+  const b = parseInt(h.substring(4,6),16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+
+function buildCardCanvas(entries, opts){
+  opts = opts || {};
+  const W = 1080, H = 1920;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1a0b33');
+  bg.addColorStop(0.55, '#140a2c');
+  bg.addColorStop(1, '#0a0518');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // radial glows
+  function glow(cx, cy, r, color){
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, color);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  glow(180, 180, 620, 'rgba(140,100,220,0.28)');
+  glow(920, 320, 560, 'rgba(100,180,255,0.16)');
+  glow(540, 1780, 700, 'rgba(180,120,220,0.22)');
+
+  // snow dots
+  const rng = mulberry32(2027);
+  for (let i = 0; i < 240; i++){
+    const x = rng() * W, y = rng() * H, r = rng() * 2.4 + 0.5;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(225,215,255,' + (rng() * 0.6 + 0.1).toFixed(2) + ')';
+    ctx.fill();
+  }
+
+  // sparkles
+  const sparkles = [
+    [120, 220, 10], [960, 260, 8], [140, 1640, 9], [940, 1700, 7], [540, 140, 6]
+  ];
+  for (const [sx, sy, sr] of sparkles){
+    drawSparkle(ctx, sx, sy, sr, 'rgba(255,233,184,0.8)');
+  }
+
+  // header
+  drawSpacedText(ctx, 'INDIVIDUALITY OS 27', W/2, 130, 26, 8, 'rgba(184,164,232,0.9)', 500);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f5f2ff';
+  ctx.font = '800 88px ' + FONT_DISPLAY;
+  ctx.fillText(opts.title || 'MY HOLIDAY SETUP', W/2, 260);
+
+  // badge
+  const badgeText = opts.status || (entries.length > 0 ? 'HOLIDAY MODE: ACTIVATED' : 'FREE MODE: ON');
+  drawPill(ctx, W/2, 340, badgeText);
+
+  // modules
+  const cardTop = 470;
+  const cardBottom = 1740;
+  const availH = cardBottom - cardTop;
+  const n = entries.length;
+
+  if (n > 0){
+    const gap = 26;
+    let panelH = (availH - (n - 1) * gap) / n;
+    panelH = Math.min(panelH, 300);
+    if (n <= 2) panelH = Math.min(panelH, 380);
+    const totalH = n * panelH + (n - 1) * gap;
+    let y = cardTop + (availH - totalH) / 2;
+    for (const entry of entries){
+      const mod = MODULES.find(m => m.id === entry.moduleId);
+      drawModulePanel(ctx, 70, y, W - 140, panelH, mod, entry.taskText);
+      y += panelH + gap;
+    }
+  } else {
+    // empty state
+    ctx.fillStyle = 'rgba(232,228,245,0.75)';
+    ctx.font = '400 34px ' + FONT_DISPLAY;
+    ctx.textAlign = 'center';
+    ctx.fillText('Ваш Holiday Setup — свободный.', W/2, 900);
+    ctx.font = '400 28px ' + FONT_DISPLAY;
+    ctx.fillStyle = 'rgba(200,190,240,0.6)';
+    ctx.fillText('Отдыхайте так, как хочется именно вам.', W/2, 960);
+    // decorative stars
+    drawSparkle(ctx, 300, 780, 14, 'rgba(255,233,184,0.6)');
+    drawSparkle(ctx, 780, 820, 12, 'rgba(168,224,255,0.6)');
+    drawSparkle(ctx, 540, 1100, 18, 'rgba(216,200,255,0.5)');
+  }
+
+  // footer
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(245,242,255,0.72)';
+  ctx.font = '400 34px ' + FONT_DISPLAY;
+  ctx.fillText('Your holidays. Your rules.', W/2, 1842);
+
+  // small footer signature
+  drawSpacedText(ctx, 'INDIVIDUALITY OS 27 · HOLIDAY EDITION', W/2, 1890, 14, 4, 'rgba(184,164,232,0.5)', 500);
+
+  return canvas;
+}
+
+function drawPill(ctx, cx, cy, text){
+  ctx.save();
+  ctx.font = '600 24px ' + FONT_MONO;
+  const tw = ctx.measureText(text).width;
+  const padX = 28, h = 52;
+  const w = tw + padX * 2;
+  const x = cx - w/2, y = cy - h/2;
+  roundRect(ctx, x, y, w, h, h/2);
+  ctx.fillStyle = 'rgba(255,216,138,0.1)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,216,138,0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = '#ffd88a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, cx, cy + 1);
+  ctx.restore();
+}
+
+function drawSparkle(ctx, cx, cy, size, color){
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++){
+    const r = i % 2 === 0 ? size : size * 0.3;
+    const a = -Math.PI/2 + (i * Math.PI) / 4;
+    const px = Math.cos(a) * r;
+    const py = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawModulePanel(ctx, x, y, w, h, mod, taskText){
+  // panel bg
+  const g = ctx.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, 'rgba(46,26,88,0.72)');
+  g.addColorStop(1, 'rgba(24,12,48,0.78)');
+  roundRect(ctx, x, y, w, h, 32);
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  // border
+  ctx.strokeStyle = hexToRgba(mod.accent, 0.28);
+  ctx.lineWidth = 2;
+  roundRect(ctx, x, y, w, h, 32);
+  ctx.stroke();
+
+  // icon
+  const iconSize = Math.min(108, h - 90);
+  const iconX = x + 36;
+  const iconY = y + (h - iconSize) / 2;
+  drawModuleIcon(ctx, mod.id, iconX, iconY, iconSize, mod.accent);
+
+  // text
+  const textX = iconX + iconSize + 28;
+  const textW = w - (textX - x) - 36;
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  // module number
+  ctx.fillStyle = mod.accent;
+  ctx.font = '600 20px ' + FONT_MONO;
+  ctx.fillText('MODULE ' + mod.num, textX, y + 46);
+
+  // name
+  ctx.fillStyle = '#f5f2ff';
+  ctx.font = '700 38px ' + FONT_DISPLAY;
+  ctx.fillText(mod.name, textX, y + 92);
+
+  // task
+  ctx.fillStyle = 'rgba(245,242,255,0.86)';
+  ctx.font = '400 22px ' + FONT_DISPLAY;
+  const taskStartY = y + 130;
+  wrapText(ctx, taskText, textX, taskStartY, textW, 30, Math.max(2, Math.floor((h - 140) / 30)));
+}
+
+/* ============================================================
+   DOWNLOADS
+   ============================================================ */
+function downloadCanvas(canvas, filename){
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }, 'image/png');
+}
+
+function downloadPresenterCard(){
+  const entries = MODULES.map(m => ({ moduleId: m.id, taskText: m.task }));
+  const canvas = buildCardCanvas(entries, { title: 'HOLIDAY SETUP', status: 'HOLIDAY MODE: ACTIVATED' });
+  downloadCanvas(canvas, 'holiday-setup-overview-2027.png');
+}
+
+function downloadPersonalCard(){
+  if (!personalState.cardCanvas){
+    personalState.cardCanvas = buildCardCanvas(personalCardEntries(), { personal:true });
+  }
+  downloadCanvas(personalState.cardCanvas, 'my-holiday-setup-2027.png');
+}
+
+/* ============================================================
+   GLOBAL CLICK HANDLER
+   ============================================================ */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === 'back-to-workshop'){
+    window.location.href = './index.html';
+    return;
+  }
+
+  if (MODE === 'presenter'){
+    switch(action){
+      case 'next': nextPresenterScreen(); break;
+      case 'prev': prevPresenterScreen(); break;
+      case 'install': handleInstall(btn); break;
+      case 'restart': restartPresenter(); break;
+      case 'fullscreen': toggleFullscreen(); break;
+      case 'download-presenter-card': downloadPresenterCard(); break;
+      case 'show-link': {
+        if (CONFIG.LANDING_URL){
+          alert('Персональная версия:\n' + CONFIG.LANDING_URL);
+        }
+        break;
+      }
+    }
+  } else {
+    switch(action){
+      case 'personal-start': personalStart(); break;
+      case 'personal-add': personalAdd(); break;
+      case 'personal-skip': personalSkip(); break;
+      case 'personal-prev': personalPrev(); break;
+      case 'personal-download': downloadPersonalCard(); break;
+      case 'personal-restart': personalRestart(); break;
+      case 'personal-edit': personalEdit(); break;
+    }
+  }
+});
+
+document.addEventListener('keydown', handleKeydown);
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+if (MODE === 'presenter'){
+  mountPresenter();
+} else {
+  mountPersonal();
+}
+
+})();
+</script>
+</body>
+</html>
